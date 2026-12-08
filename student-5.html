@@ -1,122 +1,140 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الطالب 5: الذكاء الاصطناعي التوليدي والهلوسة والتحقق</title>
-<meta name="description" content="تقييم تغيّر دور المبرمج مع الذكاء الاصطناعي التوليدي، ومشكلة الهلوسة، وكيف يتحقق المبرمج من صحة المخرجات، وخلاصة تجيب على السؤال الرئيس.">
+<title>الطالب 5 — الذكاء التوليدي والهلوسة والخلاصة</title>
+<meta name="description" content="تغيّر دور المبرمج مع الذكاء الاصطناعي التوليدي، ومشكلة الهلوسة، وحلقة التحقق من المخرجات، وخلاصة تجيب على السؤال الرئيس.">
+<meta name="theme-color" content="#1D2060">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>(function(){try{var t=localStorage.getItem('pbl-theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
-<header class="site">
-  <div class="wrap">
-    <div class="brand">مشروع البحث: التسلسل الهيكلي لتقنيات الذكاء الاصطناعي
-      <span>البرمجة والذكاء الاصطناعي · الصف الثاني بكالوريا 2026/2027 · الدرس 1-2</span>
-    </div>
-    <nav class="main" aria-label="صفحات المشروع">
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="5.5" cy="6" r="2.2"></circle><circle cx="5.5" cy="18" r="2.2"></circle><circle cx="18.5" cy="12" r="2.2"></circle>
+          <path d="M7.7 6.9 16.3 11M7.7 17.1 16.3 13"></path>
+        </svg>
+      </span>
+      <span class="brand-txt"><b>التسلسل الهيكلي</b><small>البرمجة والذكاء الاصطناعي</small></span>
+    </a>
+    <nav class="nav" aria-label="صفحات المشروع">
       <a href="index.html">الرئيسية</a>
       <a href="student-1.html">1. القواعد الصريحة</a>
       <a href="student-2.html">2. التعلم الآلي</a>
       <a href="student-3.html">3. الشبكات العصبية</a>
       <a href="student-4.html">4. المقارنة</a>
-      <a href="student-5.html" aria-current="page">5. الذكاء التوليدي</a>
+      <a href="student-5.html" class="is-current" aria-current="page">5. الذكاء التوليدي</a>
     </nav>
+    <button class="theme-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="تبديل الوضع الليلي">
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"></path></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.2 8.2 0 1 0 10.5 10.5Z"></path></svg>
+    </button>
   </div>
 </header>
 
 <main id="main">
   <div class="wrap">
-    <p><span class="tag">الطالب 5</span><span class="tag role">الذكاء التوليدي والخلاصة</span><span class="name-slot is-empty" data-name-slot="5"></span></p>
-    <h1>الذكاء الاصطناعي التوليدي: تغيّر الدور ومشكلة الهلوسة</h1>
+    <div class="page-head">
+      <p class="eyebrow"><span class="badge-num">5</span> الطالب 5 <span data-name-slot="5"></span></p>
+      <h1>الذكاء الاصطناعي التوليدي: تغيّر الدور ومشكلة الهلوسة</h1>
+      <p class="lead">الأداة تولّد المحتوى، والمسؤولية تنتقل إلى التحقق منه وتوثيقه.</p>
+    </div>
 
-    <div class="card question">
-      <h2>السؤال الفرعي</h2>
+    <aside class="qbox" data-reveal>
+      <p class="label">السؤال الفرعي</p>
       <p>قيّم إلى أي مدى يتغير دور المبرمج في عصر الذكاء الاصطناعي التوليدي (GenAI)، مع بيان مشكلة «الهلوسة» وكيف يتحقق المبرمج من صحة المخرجات.</p>
+    </aside>
+
+    <div class="stack" style="margin-top:26px">
+      <section class="card prose" data-reveal>
+        <h2>ما الذي تغيّر فعلًا</h2>
+        <p>الأدوات التوليدية بقت بتكتب كودًا وبتقترح حلولًا، فجزء من الشغل اليدوي اتنقل للأداة. وفي تجربة مضبوطة على 95 مبرمجًا محترفًا، المجموعة التي استخدمت GitHub Copilot في تنفيذ مهمة برمجية محددة خلّصت المهمة أسرع من المجموعة التي لم تستخدمه بنسبة 55.8%، بفاصل ثقة من 21% إلى 89%. النتيجة دي على مهمة واحدة، ومش دليل على إن المبرمج بقى مش محتاج يفهم أو يراجع.</p>
+        <p>اللي بيتغير إن المبرمج بقى بيقضي وقت أطول في صياغة المطلوب ومراجعة المخرج واختباره، ووقت أقل في كتابة السطور الأولى. اللي ما اتغيرش إن المسؤولية عن صحة الكود فضلت عليه، لأن الأداة بتقترح ومش بتتحمل نتيجة الاقتراح.</p>
+      </section>
+
+      <section class="card prose" data-reveal>
+        <h2>مشكلة الهلوسة</h2>
+        <p>الهلوسة هي إن النموذج التوليدي يطلع نصًا غير مقصود أو غير مطابق للحقيقة بثقة وكأنه صحيح. وفي مسح بحثي منشور في ACM Computing Surveys عن الهلوسة في توليد اللغة الطبيعية، الوصف إن التوليد القائم على التعلم العميق «عرضة للهلوسة» بنص غير مقصود، وإن ده بيقلل أداء النظام ويفشل في توقعات المستخدم في حالات واقعية كثيرة، والمسح بيجمع طرق قياس الهلوسة وتخفيفها.</p>
+        <h3>أنواع الأخطاء اللي بتظهر في بحث مدرسي، كما صنّفها إطار المشروع</h3>
+        <ul>
+          <li><strong>معلومة خاطئة:</strong> تعريف أو شرح مش صحيح، مكتوب بأسلوب واثق.</li>
+          <li><strong>مصدر مختلق:</strong> مرجع أو رابط مش موجود أصلًا، أو موجود ومش بيقول الكلام المنسوب له.</li>
+          <li><strong>رقم غير صحيح:</strong> إحصائية أو تاريخ أو نسبة مش مطابقة للمصدر الحقيقي.</li>
+        </ul>
+      </section>
+
+      <figure class="card fig" data-reveal>
+        <p class="label">الشكل 1 · حلقة التحقق من مخرجات الأداة</p>
+        <div class="loop">
+          <div class="loop-step"><b>طلب واضح للأداة</b><span>حدّد المطلوب والمصدر الذي تريده</span></div>
+          <div class="loop-step"><b>مخرج مقترح</b><span>كود أو نص أو رقم</span></div>
+          <div class="loop-step"><b>فحص</b><span>افتح المصدر بنفسك · قارن بمصدرين · جرّب الكود · افحص الرقم</span></div>
+          <div class="loop-step"><b>قرار</b><span>مطابق: استخدم بعد التعديل · غير مطابق: عدّل أو ارفض</span></div>
+        </div>
+        <p class="loop-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8M20 12a8 8 0 0 1-13.7 5.6L4 16"></path><path d="M20 4v4h-4M4 20v-4h4"></path></svg>
+          كرر الطلب بصياغة أدق، وسجّل ما استخدمته
+        </p>
+        <p class="fig-note">التحقق حلقة مش خطوة واحدة: كل مخرج بيتفحص، واللي مايتأكدش منه بيتعدل أو يترفض، وكل استخدام بيتوثق.</p>
+      </figure>
+
+      <section class="card prose" data-reveal>
+        <h2>كيف يتحقق المبرمج من المخرجات</h2>
+        <ul>
+          <li>اطلب من الأداة المصدر، وافتح المصدر بنفسك وتأكد إنه بيقول الكلام المنسوب له.</li>
+          <li>قارن المعلومة بمصدرين مستقلين على الأقل قبل ما تحطها.</li>
+          <li>لو المخرج كود، جرّبه على حالات حقيقية، واختبر الحالات الطرفية.</li>
+          <li>أعد صياغة النص بأسلوبك، لأن النسخ المباشر بيفقدك دورك البحثي.</li>
+          <li>سجّل الأداة اللي استخدمتها والمعلومات اللي أعدت فيها الفحص.</li>
+        </ul>
+      </section>
+
+      <section class="tie" data-reveal>
+        <p class="label">الخلاصة · إجابة السؤال الرئيس</p>
+        <p>دور المبرمج اختلف في مكان الشغل، ما اختفاش. في البرمجة التقليدية هو اللي بيكتب القاعدة صريحة، فالقرار كله جاي من فهمه، وده اللي بيخلي التفسير سهل والتعديل في إيده. في التعلم الآلي القاعدة بتتكوّن من البيانات والأمثلة، فدوره بقى في اختيار البيانات والتسميات والمقياس، والنتيجة أصعب في التفسير وأسرع في التعامل مع أنماط ما حددهاش. مع الذكاء التوليدي اتزحزح دور آخر: بقى بيصيغ الطلب ويراجع المخرج ويتحقق منه، لأن الأداة بتولّد بثقة وممكن تهلس. يعني كل ما الأداة بقت أقوى، مسؤولية المبرمج عن الصحة والتوثيق بقت أهم، مش أقل.</p>
+      </section>
+
+      <section class="card" data-reveal>
+        <p class="label">المصادر</p>
+        <ol class="sources">
+          <li>
+            <a href="https://arxiv.org/abs/2302.06590" target="_blank" rel="noopener">Peng et al., The Impact of AI on Developer Productivity: Evidence from GitHub Copilot (arXiv 2023)</a>
+            <span class="src-note">تجربة مضبوطة على 95 مبرمجًا: مجموعة Copilot خلّصت مهمة برمجية محددة أسرع بنسبة 55.8% (فاصل ثقة 21% إلى 89%).</span>
+            <span class="src-url">https://arxiv.org/abs/2302.06590</span>
+          </li>
+          <li>
+            <a href="https://arxiv.org/abs/2202.03629" target="_blank" rel="noopener">Ji et al., Survey of Hallucination in Natural Language Generation (ACM Computing Surveys)</a>
+            <span class="src-note">مسح بحثي: التوليد القائم على التعلم العميق عرضة لتوليد نص غير مقصود (هلوسة) يقلل الأداء ويفشل توقعات المستخدم، والمسح يجمع طرق القياس والتخفيف.</span>
+            <span class="src-url">https://arxiv.org/abs/2202.03629</span>
+          </li>
+        </ol>
+      </section>
     </div>
 
-    <h2>ما الذي تغيّر فعلًا</h2>
-    <p>الأدوات التوليدية بقت بتكتب كودًا وبتقترح حلولًا، فجزء من الشغل اليدوي اتنقل للأداة. وفي تجربة مضبوطة على 95 مبرمجًا محترفًا، المجموعة التي استخدمت GitHub Copilot في تنفيذ مهمة برمجية محددة خلّصت المهمة أسرع من المجموعة التي لم تستخدمه بنسبة 55.8%، بفاصل ثقة من 21% إلى 89%. النتيجة دي على مهمة واحدة، ومش دليل على إن المبرمج بقى مش محتاج يفهم أو يراجع.</p>
-    <p>اللي بيتغير إن المبرمج بقى بيقضي وقت أطول في صياغة المطلوب ومراجعة المخرج واختباره، ووقت أقل في كتابة السطور الأولى. اللي ما اتغيرش إن المسؤولية عن صحة الكود فضلت عليه، لأن الأداة بتقترح ومش بتتحمل نتيجة الاقتراح.</p>
-
-    <h2>مشكلة الهلوسة</h2>
-    <p>الهلوسة هي إن النموذج التوليدي يطلع نصًا غير مقصود أو غير مطابق للحقيقة بثقة وكأنه صحيح. وفي مسح بحثي منشور في ACM Computing Surveys عن الهلوسة في توليد اللغة الطبيعية، الوصف إن التوليد القائم على التعلم العميق «عرضة للهلوسة» بنص غير مقصود، وإن ده بيقلل أداء النظام ويفشل في توقعات المستخدم في حالات واقعية كثيرة، والمسح بيجمع طرق قياس الهلوسة وتخفيفها.</p>
-    <p>أنواع الأخطاء اللي بتظهر في بحث مدرسي، كما صنّفها إطار المشروع:</p>
-    <ul>
-      <li><strong>معلومة خاطئة:</strong> تعريف أو شرح مش صحيح، مكتوب بأسلوب واثق.</li>
-      <li><strong>مصدر مختلق:</strong> مرجع أو رابط مش موجود أصلًا، أو موجود ومش بيقول الكلام المنسوب له.</li>
-      <li><strong>رقم غير صحيح:</strong> إحصائية أو تاريخ أو نسبة مش مطابقة للمصدر الحقيقي.</li>
-    </ul>
-
-    <h2>كيف يتحقق المبرمج من المخرجات</h2>
-    <figure>
-      <svg viewBox="0 0 720 470" role="img" aria-label="مخطط حلقة تحقق: طلب من أداة توليدية، ثم مخرج، ثم فحص المصادر والتجربة، ثم قرار: استخدام بعد التعديل أو رفض، ثم توثيق ما استُخدم">
-        <defs>
-          <marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" fill="#5a6a7a"></path>
-          </marker>
-        </defs>
-        <rect x="240" y="10" width="240" height="50" rx="10" fill="#e8f1f7" stroke="#1f5f8b"></rect>
-        <text x="360" y="41" text-anchor="middle" font-size="16" fill="#15202b">طلب واضح للأداة</text>
-        <line x1="360" y1="60" x2="360" y2="86" stroke="#5a6a7a" stroke-width="2" marker-end="url(#a5)"></line>
-
-        <rect x="220" y="86" width="280" height="50" rx="10" fill="#ffffff" stroke="#1f5f8b"></rect>
-        <text x="360" y="117" text-anchor="middle" font-size="16" fill="#15202b">مخرج مقترح (كود أو نص)</text>
-        <line x1="360" y1="136" x2="360" y2="162" stroke="#5a6a7a" stroke-width="2" marker-end="url(#a5)"></line>
-
-        <rect x="170" y="162" width="380" height="70" rx="10" fill="#fdf3e3" stroke="#8a5a12"></rect>
-        <text x="360" y="190" text-anchor="middle" font-size="16" fill="#15202b">فحص: افتح المصدر بنفسك</text>
-        <text x="360" y="214" text-anchor="middle" font-size="15" fill="#5a6a7a">قارن بمصدرين · جرّب الكود · افحص الرقم</text>
-        <line x1="360" y1="232" x2="360" y2="258" stroke="#5a6a7a" stroke-width="2" marker-end="url(#a5)"></line>
-
-        <rect x="240" y="258" width="240" height="50" rx="10" fill="#ffffff" stroke="#1f5f8b"></rect>
-        <text x="360" y="289" text-anchor="middle" font-size="16" fill="#15202b">مطابق للمصدر؟</text>
-
-        <line x1="300" y1="308" x2="190" y2="352" stroke="#5a6a7a" stroke-width="2" marker-end="url(#a5)"></line>
-        <line x1="420" y1="308" x2="530" y2="352" stroke="#5a6a7a" stroke-width="2" marker-end="url(#a5)"></line>
-
-        <rect x="60" y="352" width="250" height="54" rx="10" fill="#eef7f2" stroke="#2f7d5a"></rect>
-        <text x="185" y="385" text-anchor="middle" font-size="16" fill="#15202b">نعم: استخدم بعد التعديل</text>
-
-        <rect x="410" y="352" width="250" height="54" rx="10" fill="#fbeaea" stroke="#a33"></rect>
-        <text x="535" y="385" text-anchor="middle" font-size="16" fill="#15202b">لا: عدّل أو ارفض</text>
-
-        <path d="M535 406 L535 430 L360 430 L360 350" fill="none" stroke="#8a5a12" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a5)"></path>
-        <text x="360" y="452" text-anchor="middle" font-size="14" fill="#8a5a12">كرر الطلب بصياغة أدق، وسجّل ما استخدمته</text>
-      </svg>
-      <figcaption>التحقق حلقة مش خطوة واحدة: كل مخرج بيتفحص، واللي مايتأكدش منه بيتعدل أو يترفض، وكل استخدام بيتوثق.</figcaption>
-    </figure>
-    <ol>
-      <li>اطلب من الأداة المصدر، وافتح المصدر بنفسك وتأكد إنه بيقول الكلام المنسوب له.</li>
-      <li>قارن المعلومة بمصدرين مستقلين على الأقل قبل ما تحطها.</li>
-      <li>لو المخرج كود، جرّبه على حالات حقيقية، واختبر الحالات الطرفية.</li>
-      <li>أعد صياغة النص بأسلوبك، لأن النسخ المباشر بيفقدك دورك البحثي.</li>
-      <li>سجّل الأداة اللي استخدمتها والمعلومات اللي أعدت فيها الفحص.</li>
-    </ol>
-
-    <div class="card link-main">
-      <h3>الخلاصة: إجابة السؤال الرئيس</h3>
-      <p>دور المبرمج اختلف في مكان الشغل، ما اختفاش. في البرمجة التقليدية هو اللي بيكتب القاعدة صريحة، فالقرار كله جاي من فهمه، وده اللي بيخلي التفسير سهل والتعديل في إيده. في التعلم الآلي القاعدة بتتكوّن من البيانات والأمثلة، فدوره بقى في اختيار البيانات والتسميات والمقياس، والنتيجة أصعب في التفسير وأسرع في التعامل مع أنماط ما حددهاش. مع الذكاء التوليدي اتزحزح دور آخر: بقى بيصيغ الطلب ويراجع المخرج ويتحقق منه، لأن الأداة بتولّد بثقة وممكن تهلس. يعني كل ما الأداة بقت أقوى، مسؤولية المبرمج عن الصحة والتوثيق بقت أهم، مش أقل.</p>
-    </div>
-
-    <div class="sources">
-      <h2>المصادر</h2>
-      <ol>
-        <li><a href="https://arxiv.org/abs/2302.06590">Peng et al., The Impact of AI on Developer Productivity: Evidence from GitHub Copilot (arXiv 2023)</a><span class="why">تجربة مضبوطة على 95 مبرمجًا: مجموعة Copilot خلّصت مهمة برمجية محددة أسرع بنسبة 55.8% (فاصل ثقة 21% إلى 89%).</span></li>
-        <li><a href="https://arxiv.org/abs/2202.03629">Ji et al., Survey of Hallucination in Natural Language Generation (ACM Computing Surveys)</a><span class="why">مسح بحثي: التوليد القائم على التعلم العميق عرضة لتوليد نص غير مقصود (هلوسة) يقلل الأداء ويفشل توقعات المستخدم، والمسح يجمع طرق القياس والتخفيف.</span></li>
-      </ol>
-    </div>
-
-    <div class="pager">
-      <a href="student-4.html"><small>السابق</small>4. المقارنة</a>
-      <a class="next" href="index.html"><small>العودة</small>الرئيسية</a>
-    </div>
+    <nav class="pager" aria-label="التنقل بين الصفحات">
+      <a href="student-4.html"><small>السابق</small><b>4. المقارنة</b></a>
+      <a href="index.html" class="is-next"><small>التالي</small><b>العودة إلى الرئيسية</b></a>
+    </nav>
   </div>
 </main>
 
-<footer class="site">
-  <div class="wrap">مشروع بحث مادة البرمجة والذكاء الاصطناعي · الصف الثاني بكالوريا · 2026/2027.</div>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span><b>التسلسل الهيكلي لتقنيات الذكاء الاصطناعي</b> · مشروع بحث مادة البرمجة والذكاء الاصطناعي · 2026/2027</span>
+    <span class="foot-links"><a href="index.html">الرئيسية</a><a href="student-1.html">القواعد الصريحة</a><a href="student-4.html">المقارنة</a></span>
+  </div>
 </footer>
-<script src="group.js"></script>
+
+<script src="group.js" defer></script>
+<script src="app.js" defer></script>
 </body>
 </html>
