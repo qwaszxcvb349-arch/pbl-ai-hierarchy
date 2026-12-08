@@ -721,3 +721,12 @@ h1,h2,h3,h4,.tname,.qcard h3,.step .t{overflow-wrap:anywhere;word-break:normal;h
   .slide[data-pfill="center"]+.slide[data-pp="cont"]{break-before:page!important;page-break-before:always!important;padding-top:10mm!important}
   .slide[data-pp="cont"]{padding-top:6mm!important}
 }
+
+/* header brand must never collide with the nav on mid widths */
+.brand-txt{min-width:0}
+.brand-txt b,.brand-txt small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:1100px){
+  .brand-txt b{font-size:13px}
+  .brand-txt small{font-size:10px;letter-spacing:0}
+}
+.brand-txt{gap:2px;line-height:1.3}
