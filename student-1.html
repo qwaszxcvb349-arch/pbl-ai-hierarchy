@@ -1,153 +1,201 @@
-<!doctype html>
-<html lang="ar" dir="rtl" data-theme="light">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>الطالب 1 — تصنيف البريد المزعج بقواعد صريحة</title>
-<meta name="description" content="كيف يحل المبرمج مشكلة تصنيف البريد المزعج بالبرمجة التقليدية: قواعد مكتوبة صراحة، أوزان وعتبة، ومهام المبرمج في هذا النهج.">
-<meta name="theme-color" content="#1D2060">
+<meta name="description" content="البرمجة التقليدية: كيف يكتب المبرمج قواعد تصنيف البريد المزعج بيده.">
+<meta name="color-scheme" content="dark light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
-<script>(function(){try{var t=localStorage.getItem('pbl-theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4">
+<script>(function(){try{var t=localStorage.getItem('pbl-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
-
+<div class="progress"><span id="progressBar"></span></div>
 <header class="topbar">
   <div class="topbar-in">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="الصفحة الرئيسية">
       <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-          <circle cx="5.5" cy="6" r="2.2"></circle><circle cx="5.5" cy="18" r="2.2"></circle><circle cx="18.5" cy="12" r="2.2"></circle>
-          <path d="M7.7 6.9 16.3 11M7.7 17.1 16.3 13"></path>
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="18" r="2.4"/>
+          <path d="M10.4 6.9 6.6 15.6M13.6 6.9l3.8 8.7M7.4 18h9.2"/>
         </svg>
       </span>
       <span class="brand-txt"><b>التسلسل الهيكلي</b><small>البرمجة والذكاء الاصطناعي</small></span>
     </a>
-    <nav class="nav" aria-label="صفحات المشروع">
+    <nav class="nav" aria-label="صفحات الموقع">
       <a href="index.html">الرئيسية</a>
-      <a href="student-1.html" class="is-current" aria-current="page">1. القواعد الصريحة</a>
+      <a href="student-1.html" class="is-current">1. القواعد</a>
       <a href="student-2.html">2. التعلم الآلي</a>
-      <a href="student-3.html">3. الشبكات العصبية</a>
+      <a href="student-3.html">3. الشبكات</a>
       <a href="student-4.html">4. المقارنة</a>
-      <a href="student-5.html">5. الذكاء التوليدي</a>
+      <a href="student-5.html">5. التوليدي</a>
     </nav>
-    <button class="theme-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="تبديل الوضع الليلي">
-      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"></path></svg>
-      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.2 8.2 0 1 0 10.5 10.5Z"></path></svg>
-    </button>
+    <div class="tools">
+      <button class="icon-btn" id="themeBtn" type="button" aria-pressed="true" aria-label="تبديل الوضع الليلي" title="الوضع الليلي / النهاري">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+      </button>
+      <button class="icon-btn no-print" id="printBtn" type="button" aria-label="طباعة أو حفظ PDF" title="طباعة / PDF">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 8V4h10v4M7 17H5.5A1.5 1.5 0 0 1 4 15.5v-6A1.5 1.5 0 0 1 5.5 8h13A1.5 1.5 0 0 1 20 9.5v6a1.5 1.5 0 0 1-1.5 1.5H17"/><rect x="7" y="14" width="10" height="6.5" rx="1"/></svg>
+      </button>
+    </div>
   </div>
 </header>
-
 <main id="main">
+<section class="slide hero" id="head">
   <div class="wrap">
-    <div class="page-head">
-      <p class="eyebrow"><span class="badge-num">1</span> الطالب 1 <span data-name-slot="1"></span></p>
-      <h1>تصنيف البريد المزعج بقواعد مكتوبة صراحة</h1>
-      <p class="lead">البرمجة التقليدية: المبرمج هو الذي يحدد شروط التصنيف ويكتبها كودًا.</p>
-    </div>
-
-    <aside class="qbox" data-reveal>
-      <p class="label">السؤال الفرعي</p>
-      <p>وضّح كيف يحل المبرمج مشكلة تصنيف البريد المزعج بالبرمجة التقليدية (قواعد مكتوبة صراحة)، وما مهامه في ذلك.</p>
-    </aside>
-
-    <div class="stack" style="margin-top:26px">
-      <section class="card prose" data-reveal>
-        <h2>الفكرة: المبرمج يكتب القاعدة بنفسه</h2>
-        <p>في البرمجة التقليدية المبرمج هو الذي يحدد شروط التصنيف ويكتبها كودًا. يقرأ المشكلة، ويستخرج منها علامات يعرفها، ويحوّلها إلى قواعد من نوع «لو حصل كذا، إذن الرسالة مزعجة». البرنامج بعد كده ينفذ القواعد فقط، وما يكتشفش حاجة من نفسه.</p>
-        <h3>من العلامات التي يستخدمها المبرمج في تصنيف البريد</h3>
-        <ul>
-          <li>كلمات مفتاحية في الموضوع أو النص مثل «ربحت» أو «جائزة» أو «اضغط هنا».</li>
-          <li>عنوان المرسل أو نطاقه موجود في قائمة حظر، أو الرسالة جاية من سيرفر مش موثوق.</li>
-          <li>عدد الروابط في الرسالة كبير، أو الرابط مش متوافق مع اسم النطاق.</li>
-          <li>الرسالة مفيهاش اسم المستلم، أو مرسلة لعشرات العناوين في نفس اللحظة.</li>
-        </ul>
-      </section>
-
-      <section class="card prose" data-reveal>
-        <h2>القواعد كما يكتبها المبرمج</h2>
-        <p>القواعد تتكتب صريحة، وكل قاعدة ليها وزن، ومجموع الأوزان هو الذي يحدد القرار:</p>
-<pre class="code">score = 0
-if "ربحت" in subject: score += 3
-if "اضغط هنا" in body: score += 2
-if links_count(body) &gt; 5: score += 2
-if sender_domain in blocklist: score += 5
-if not has_unsubscribe(body): score += 1
-if score &gt;= 6:
-    move_to("spam")
-else:
-    move_to("inbox")</pre>
-        <p>العتبة (6 في المثال) يحددها المبرمج من تجربته: لو خفّضها يمسك سبام أكتر لكن ممكن يحجب رسائل مهمة، ولو رفعها يقل الحجب الخطأ لكن يسيّب سبام يعدّي.</p>
-      </section>
-
-      <figure class="card fig" data-reveal>
-        <p class="label">الشكل 1 · مسار القرار في النهج التقليدي</p>
-        <ol class="flow">
-          <li class="flow-node"><b>رسالة بريد داخلة</b><span>نص الرسالة + هيدر الإرسال</span></li>
-          <li class="flow-node"><b>قواعد صريحة كتبها المبرمج</b><span>كلمات مفتاحية · مرسل محظور · عدد روابط · نص العنوان</span></li>
-          <li class="flow-node"><b>مجموع نقاط القواعد</b><span>كل قاعدة لها وزن يعكسه قوتها في التمييز</span></li>
-          <li class="flow-node"><b>مقارنة بالعتبة التي حددها المبرمج</b><span>العتبة في المثال = 6</span></li>
-          <li class="flow-node flow-split">
-            <span class="split-col is-bad"><b>مجلد المزعج</b><span>المجموع 6 أو أكثر</span></span>
-            <span class="split-col"><b>صندوق الوارد</b><span>المجموع أقل من 6</span></span>
-          </li>
-        </ol>
-        <p class="fig-note">كل خطوة في القرار مكتوبة صراحة في الكود. أي سبام يعدّي، أو رسالة مهمة تُحجب بالخطأ، معناها تعديل قاعدة أو وزن بيد المبرمج.</p>
-      </figure>
-
-      <section class="card prose" data-reveal>
-        <h2>مهام المبرمج في هذا النهج</h2>
-        <ul>
-          <li>تحليل المشكلة واستخراج العلامات التي تميّز الرسالة المزعجة عن غيرها.</li>
-          <li>كتابة القواعد وربط كل قاعدة بوزن يعكس قوتها.</li>
-          <li>تحديد العتبة التي تحوّل مجموع النقاط إلى قرار.</li>
-          <li>اختبار البرنامج على رسائل معروفة من النوعين، وعدّ الحجب الخطأ والسبام الذي عدّى.</li>
-          <li>تحديث القواعد باستمرار: كل أسلوب جديد يستخدمه المرسلون يحتاج قاعدة جديدة أو تعديل وزن.</li>
-          <li>متابعة شكاوى المستخدمين، لأن القاعدة القوية زيادة بتحجب رسائل مشروع منها.</li>
-        </ul>
-      </section>
-
-      <section class="card prose" data-reveal>
-        <h2>قوة النهج وحدوده</h2>
-        <p>القوة إن كل قرار قابل للشرح: تقدر تقول للمستخدم إن رسالته اتحجبت بسبب قاعدة معينة، وتعدّل القاعدة في دقيقة. والحد إن القواعد يدوية، والمرسل المزعج بيغيّر كلماته ويعدّي، فالمبرمج بيجري وراه بقاعدة جديدة كل مرة.</p>
-        <p>ولهذا الفلاتر الحقيقية اليوم نادرًا ما تعتمد على القواعد وحدها: نظام مثل SpamAssassin يستخدم إطار تقييم بالنقاط، وفيه اختبارات إرشادية على الهيدر والنص، ومعاها تصفية بايزية وقوائم حظر، يعني قواعد صريحة وطرق إحصائية في نفس النظام.</p>
-      </section>
-
-      <section class="tie" data-reveal>
-        <p class="label">الربط بالسؤال الرئيس</p>
-        <p>دور المبرمج هنا كامل من البداية: هو الذي يحوّل معرفته بالمشكلة إلى قواعد مكتوبة، والقرار كله جاي من فهمه هو. فأي غلط في التصنيف يرجع لقاعدة ناقصة أو وزن غلط، والمبرمج هو الذي يصلحه بنفسه.</p>
-      </section>
-
-      <section class="card" data-reveal>
-        <p class="label">المصادر</p>
-        <ol class="sources">
-          <li>
-            <a href="https://spamassassin.apache.org/" target="_blank" rel="noopener">Apache SpamAssassin: Welcome</a>
-            <span class="src-note">الموقع الرسمي للمشروع: يوضح أن الفلتر يستخدم إطار تقييم بالنقاط واختبارات إرشادية وإحصائية على الهيدر والنص، ومنها التصفية البايزية وقوائم الحظر.</span>
-            <span class="src-url">https://spamassassin.apache.org/</span>
-          </li>
-        </ol>
-      </section>
-    </div>
-
-    <nav class="pager" aria-label="التنقل بين الصفحات">
-      <a href="index.html"><small>السابق</small><b>الرئيسية</b></a>
-      <a href="student-2.html" class="is-next"><small>التالي</small><b>2. التعلم الآلي</b></a>
-    </nav>
+  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">01 / 07</span></div><div class="page-head">
+  <p class="eyebrow reveal"><span class="badge-num" style="width:26px;height:26px;font-size:11.5px">1</span>الطالب 1 · <span data-name-slot="1">اسم الطالب 1</span></p>
+  <h1 class="reveal" data-d="60">تصنيف البريد المزعج بقواعد مكتوبة صراحة</h1>
+  <p class="lead reveal" data-d="120">البرمجة التقليدية: المبرمج هو الذي يحدد شروط التصنيف ويكتبها كودًا.</p>
+  <div class="qbox reveal" data-d="180">
+    <p class="label">السؤال الفرعي</p>
+    <p>وضّح كيف يحل المبرمج مشكلة تصنيف البريد المزعج بالبرمجة التقليدية (قواعد مكتوبة صراحة)، وما مهامه في ذلك.</p>
   </div>
-</main>
+</div>
+  </div>
+</section>
+<section class="slide " id="idea">
+  <div class="wrap">
+  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">02 / 07</span></div><div class="sec-head reveal">
+  <p class="kicker">الفكرة</p>
+  <h2>المبرمج يكتب القاعدة بنفسه</h2>
+</div>
+<div class="grid grid-2">
+  <div class="card prose reveal">
+    <p>في البرمجة التقليدية المبرمج هو الذي يحدد شروط التصنيف ويكتبها كودًا. يقرأ المشكلة، ويستخرج منها علامات يعرفها، ويحوّلها إلى قواعد من نوع «لو حصل كذا، إذن الرسالة مزعجة». البرنامج بعد كده ينفذ القواعد فقط، وما يكتشفش حاجة من نفسه.</p>
+    <h3>من العلامات التي يستخدمها المبرمج في تصنيف البريد</h3>
+    <ul>
+      <li>كلمات مفتاحية في الموضوع أو النص مثل «ربحت» أو «جائزة» أو «اضغط هنا».</li>
+      <li>عنوان المرسل أو نطاقه موجود في قائمة حظر، أو الرسالة جاية من سيرفر مش موثوق.</li>
+      <li>عدد الروابط في الرسالة كبير، أو الرابط مش متوافق مع اسم النطاق.</li>
+      <li>الرسالة مفيهاش اسم المستلم، أو مرسلة لعشرات العناوين في نفس اللحظة.</li>
+    </ul>
+  </div>
+  <div class="reveal" data-d="90">
+    <p class="label">القواعد كما يكتبها المبرمج</p>
+    <div class="code reveal">
+  <div class="code-bar"><i></i><i></i><i></i><span>spam_rules.py</span></div>
+<pre data-type>score = <span class="nu">0</span>
+<span class="kw">if</span> <span class="st">"ربحت"</span> <span class="kw">in</span> subject: score += <span class="nu">3</span>
+<span class="kw">if</span> <span class="st">"اضغط هنا"</span> <span class="kw">in</span> body: score += <span class="nu">2</span>
+<span class="kw">if</span> links_count(body) &gt; <span class="nu">5</span>: score += <span class="nu">2</span>
+<span class="kw">if</span> sender_domain <span class="kw">in</span> blocklist: score += <span class="nu">5</span>
+<span class="kw">if</span> <span class="kw">not</span> has_unsubscribe(body): score += <span class="nu">1</span>
 
+<span class="kw">if</span> score &gt;= <span class="nu">6</span>:
+    move_to(<span class="st">"spam"</span>)
+<span class="kw">else</span>:
+    move_to(<span class="st">"inbox"</span>)</pre>
+</div>
+    <p class="fig-note" style="margin-top:16px">العتبة (6 في المثال) يحددها المبرمج من تجربته: لو خفّضها يمسك سبام أكتر لكن ممكن يحجب رسائل مهمة، ولو رفعها يقل الحجب الخطأ لكن يسيّب سبام يعدّي.</p>
+  </div>
+</div>
+  </div>
+</section>
+<section class="slide alt" id="flow">
+  <div class="wrap">
+  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">03 / 07</span></div><div class="sec-head reveal">
+  <p class="kicker">الشكل 1</p>
+  <h2>مسار القرار في النهج التقليدي</h2>
+</div>
+<div class="flow reveal">
+  <div class="flow-node" data-c="1">
+    <span class="k">المدخل</span>
+    <h4>رسالة بريد داخلة</h4>
+    <ul><li>نص الرسالة + هيدر الإرسال</li></ul>
+  </div>
+  <div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 64 18"><path class="ln" d="M62 9 H16"/><path class="hd" d="M16 9 l9 -5.5 v11 z"/></svg></div>
+  <div class="flow-node" data-c="2">
+    <span class="k">القواعد</span>
+    <h4>قواعد صريحة كتبها المبرمج</h4>
+    <ul><li>كلمات مفتاحية · مرسل محظور · عدد روابط · نص العنوان</li></ul>
+  </div>
+  <div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 64 18"><path class="ln" d="M62 9 H16"/><path class="hd" d="M16 9 l9 -5.5 v11 z"/></svg></div>
+  <div class="flow-node" data-c="3">
+    <span class="k">النتيجة</span>
+    <h4>مجموع نقاط مقابل العتبة</h4>
+    <ul><li>كل قاعدة لها وزن يعكسه قوتها في التمييز · العتبة في المثال 6</li></ul>
+  </div>
+</div>
+<div class="split reveal" data-d="120">
+  <div class="out" data-r="spam"><b>مجلد المزعج</b><span class="pill">المجموع 6 أو أكثر</span></div>
+  <div class="out" data-r="inbox"><b>صندوق الوارد</b><span class="pill">المجموع أقل من 6</span></div>
+</div>
+<p class="fig-note reveal">كل خطوة في القرار مكتوبة صراحة في الكود. أي سبام يعدّي، أو رسالة مهمة تُحجب بالخطأ، معناها تعديل قاعدة أو وزن بيد المبرمج.</p>
+  </div>
+</section>
+<section class="slide " id="tasks">
+  <div class="wrap">
+  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">04 / 07</span></div><div class="sec-head reveal">
+  <p class="kicker">المهام</p>
+  <h2>مهام المبرمج في هذا النهج</h2>
+</div>
+<ul class="rows">
+  <li class="row reveal"><span class="badge-num">1</span><h3>تحليل المشكلة</h3><p>استخراج العلامات التي تميّز الرسالة المزعجة عن غيرها.</p></li>
+  <li class="row reveal"><span class="badge-num">2</span><h3>كتابة القواعد</h3><p>ربط كل قاعدة بوزن يعكس قوتها في التمييز.</p></li>
+  <li class="row reveal"><span class="badge-num">3</span><h3>تحديد العتبة</h3><p>العتبة التي تحوّل مجموع النقاط إلى قرار.</p></li>
+  <li class="row reveal"><span class="badge-num">4</span><h3>الاختبار</h3><p>تشغيل البرنامج على رسائل معروفة من النوعين، وعدّ الحجب الخطأ والسبام الذي عدّى.</p></li>
+  <li class="row reveal"><span class="badge-num">5</span><h3>التحديث المستمر</h3><p>كل أسلوب جديد يستخدمه المرسلون يحتاج قاعدة جديدة أو تعديل وزن.</p></li>
+  <li class="row reveal"><span class="badge-num">6</span><h3>متابعة الشكاوى</h3><p>القاعدة القوية زيادة بتحجب رسائل مشروع منها.</p></li>
+</ul>
+  </div>
+</section>
+<section class="slide alt" id="limits">
+  <div class="wrap">
+  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">05 / 07</span></div><div class="grid grid-2">
+  <div class="card prose reveal">
+    <h3 style="margin-top:0">القوة: كل قرار قابل للشرح</h3>
+    <p>تقدر تقول للمستخدم إن رسالته اتحجبت بسبب قاعدة معينة، وتعدّل القاعدة في دقيقة. القرار كله مكتوب في الكود، فمراجعته ممكنة سطرًا بسطر.</p>
+  </div>
+  <div class="card prose reveal" data-d="90">
+    <h3 style="margin-top:0">الحد: القواعد يدوية</h3>
+    <p>المرسل المزعج بيغيّر كلماته ويعدّي، فالمبرمج بيجري وراه بقاعدة جديدة كل مرة. ولهذا الفلاتر الحقيقية اليوم نادرًا ما تعتمد على القواعد وحدها: نظام مثل SpamAssassin يستخدم إطار تقييم بالنقاط، وفيه اختبارات إرشادية على الهيدر والنص، ومعاها تصفية بايزية وقوائم حظر، يعني قواعد صريحة وطرق إحصائية في نفس النظام.</p>
+  </div>
+</div>
+  </div>
+</section>
+<section class="slide " id="tie">
+  <div class="wrap">
+  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">06 / 07</span></div><div class="tie reveal">
+  <p class="label">الربط بالسؤال الرئيس</p>
+  <p>دور المبرمج هنا كامل من البداية: هو الذي يحوّل معرفته بالمشكلة إلى قواعد مكتوبة، والقرار كله جاي من فهمه هو. فأي غلط في التصنيف يرجع لقاعدة ناقصة أو وزن غلط، والمبرمج هو الذي يصلحه بنفسه.</p>
+</div>
+  </div>
+</section>
+<section class="slide " id="sources">
+  <div class="wrap">
+  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">07 / 07</span></div><div class="sec-head reveal">
+  <p class="kicker">المصادر</p>
+  <h2>مصادر هذه الصفحة</h2>
+  <p>كل ما ورد في الصفحة يمكن تتبعه إلى واحدة من هذه المصادر، وكل رابط مفتوح للمراجعة.</p>
+</div>
+<ol class="sources reveal">
+  <li class="src"><span class="n">1</span><span>
+    <span class="t">Apache SpamAssassin — الموقع الرسمي</span>
+    <span class="note">يوضح أن الفلتر يستخدم إطار تقييم بالنقاط واختبارات إرشادية وإحصائية على الهيدر والنص، ومنها التصفية البايزية وقوائم الحظر.</span>
+    <span class="u">https://spamassassin.apache.org/</span>
+  </span></li>
+</ol>
+<div class="pager"><a class="prev" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>الرئيسية</a><a class="next" href="student-2.html">2. التعلم الآلي<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></a></div>
+  </div>
+</section>
+</main>
 <footer class="foot">
-  <div class="wrap foot-in">
-    <span><b>التسلسل الهيكلي لتقنيات الذكاء الاصطناعي</b> · مشروع بحث مادة البرمجة والذكاء الاصطناعي · 2026/2027</span>
-    <span class="foot-links"><a href="index.html">الرئيسية</a><a href="student-2.html">التعلم الآلي</a><a href="student-5.html">الخلاصة</a></span>
+  <div class="foot-in">
+    <span>التسلسل الهيكلي لتقنيات الذكاء الاصطناعي · مشروع بحث مادة البرمجة والذكاء الاصطناعي · <span data-group="year">2026 / 2027</span></span>
+    <span class="foot-links">
+      <a href="index.html">الرئيسية</a>
+      <a href="student-4.html">المقارنة</a>
+      <a href="student-5.html">الخلاصة</a>
+    </span>
   </div>
 </footer>
-
-<script src="group.js?v=3" defer></script>
-<script src="app.js?v=3" defer></script>
+<script src="group.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
