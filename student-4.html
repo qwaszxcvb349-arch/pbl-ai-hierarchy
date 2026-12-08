@@ -9,12 +9,50 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=17">
 <script>(function(){try{var t=localStorage.getItem('pbl-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 </head>
+<script>try{if(sessionStorage.getItem("pbl-intro"))document.documentElement.classList.add("no-intro")}catch(e){}</script>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <div class="progress"><span id="progressBar"></span></div>
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="شاشة البداية">
+  <div class="intro-stage">
+    <svg class="intro-net" viewBox="0 0 320 320" aria-hidden="true">
+      <circle class="n" cx="160" cy="160" r="26"/>
+      <circle class="n ml" cx="160" cy="66" r="13"/>
+      <circle class="n dl" cx="248" cy="196" r="13"/>
+      <circle class="n gen" cx="72" cy="212" r="13"/>
+      <circle class="n" cx="88" cy="96" r="7"/>
+      <circle class="n ml" cx="238" cy="104" r="7"/>
+      <circle class="n dl" cx="252" cy="262" r="6"/>
+      <circle class="n gen" cx="66" cy="286" r="6"/>
+      <circle class="n" cx="160" cy="252" r="6"/>
+      <g class="e">
+        <line x1="160" y1="160" x2="160" y2="66"/><line x1="160" y1="160" x2="248" y2="196"/>
+        <line x1="160" y1="160" x2="72" y2="212"/><line x1="160" y1="160" x2="88" y2="96"/>
+        <line x1="160" y1="160" x2="238" y2="104"/><line x1="160" y1="160" x2="160" y2="252"/>
+        <line x1="160" y1="66" x2="238" y2="104"/><line x1="248" y1="196" x2="252" y2="262"/>
+        <line x1="72" y1="212" x2="66" y2="286"/><line x1="88" y1="96" x2="238" y2="104"/>
+        <line x1="160" y1="252" x2="72" y2="212"/>
+      </g>
+      <circle class="p" r="2.6"><animateMotion dur="3.4s" repeatCount="indefinite" path="M160 160 L160 66"/></circle>
+      <circle class="p" r="2.2"><animateMotion dur="4.1s" repeatCount="indefinite" path="M160 160 L248 196"/></circle>
+      <circle class="p" r="2"><animateMotion dur="3.8s" repeatCount="indefinite" path="M160 160 L72 212"/></circle>
+      <circle class="p" r="2.4"><animateMotion dur="4.6s" repeatCount="indefinite" path="M88 96 L238 104"/></circle>
+      <circle class="p" r="2"><animateMotion dur="3.1s" repeatCount="indefinite" path="M160 252 L72 212"/></circle>
+    </svg>
+    <div class="intro-copy">
+      <p class="intro-kicker">مشروع بحث مدرسي · الصف الثاني بكالوريا</p>
+      <h1 class="intro-title" id="introTitle" data-text="التسلسل الهيكلي لتقنيات الذكاء الاصطناعي"></h1>
+      <p class="intro-sub">مدرسة دندرة الثانوية · مجموعة من خمسة طلاب</p>
+    </div>
+  </div>
+  <div class="intro-actions">
+    <button class="intro-start" type="button" id="introStart">ابدأ</button>
+    <button class="intro-skip" type="button" id="introSkip">تخطي المقدمة</button>
+  </div>
+</div>
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="index.html" aria-label="الصفحة الرئيسية">
@@ -152,7 +190,7 @@
     </span>
   </div>
 </footer>
-<script src="group.js?v=12"></script>
-<script src="app.js?v=12"></script>
+<script src="group.js?v=17"></script>
+<script src="app.js?v=17"></script>
 </body>
 </html>
