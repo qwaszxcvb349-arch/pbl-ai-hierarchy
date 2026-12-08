@@ -440,7 +440,9 @@ main{display:block}
   @page{size:A4 portrait;margin:0}
   html,body{background:#081126!important}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .topbar,.progress,.pager,.skip,.names-actions,.names-form,.names-note,.hero .scroll-cue,.deco,.foot-links,.no-print{display:none!important}
+  /* nothing interactive or device-specific may reach paper */
+  button,.icon-btn,.btn,.names-form,.names-actions,.names-note,.names-head .btn,
+  .topbar,.progress,.pager,.skip,.hero .scroll-cue,.deco,.foot,.foot-links,.no-print{display:none!important}
 
   /* page flow: each section is one A4 page, vertical single column */
   .slide{display:block;padding:10mm 0 10mm;height:auto;min-height:0;overflow:visible;background:none!important;
