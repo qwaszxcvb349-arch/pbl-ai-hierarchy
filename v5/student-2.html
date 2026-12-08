@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الطالب 2 — تدريب نموذج تعلم آلي لتصنيف البريد المزعج</title>
+<meta name="description" content="دور المبرمج في تدريب نموذج تعلم آلي بإشراف: جمع البيانات، تسميتها، التدريب، الاختبار.">
+<meta name="color-scheme" content="dark light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=22">
+<script>(function(){try{var t=localStorage.getItem('pbl-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<script>try{if(sessionStorage.getItem("pbl-intro"))document.documentElement.classList.add("no-intro")}catch(e){}</script>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<div class="progress"><span id="progressBar"></span></div>
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="شاشة البداية">
+  <div class="intro-stage">
+    <svg class="intro-net" viewBox="0 0 320 320" aria-hidden="true">
+      <circle class="n" cx="160" cy="160" r="26"/>
+      <circle class="n ml" cx="160" cy="66" r="13"/>
+      <circle class="n dl" cx="248" cy="196" r="13"/>
+      <circle class="n gen" cx="72" cy="212" r="13"/>
+      <circle class="n" cx="88" cy="96" r="7"/>
+      <circle class="n ml" cx="238" cy="104" r="7"/>
+      <circle class="n dl" cx="252" cy="262" r="6"/>
+      <circle class="n gen" cx="66" cy="286" r="6"/>
+      <circle class="n" cx="160" cy="252" r="6"/>
+      <g class="e">
+        <line x1="160" y1="160" x2="160" y2="66"/><line x1="160" y1="160" x2="248" y2="196"/>
+        <line x1="160" y1="160" x2="72" y2="212"/><line x1="160" y1="160" x2="88" y2="96"/>
+        <line x1="160" y1="160" x2="238" y2="104"/><line x1="160" y1="160" x2="160" y2="252"/>
+        <line x1="160" y1="66" x2="238" y2="104"/><line x1="248" y1="196" x2="252" y2="262"/>
+        <line x1="72" y1="212" x2="66" y2="286"/><line x1="88" y1="96" x2="238" y2="104"/>
+        <line x1="160" y1="252" x2="72" y2="212"/>
+      </g>
+      <circle class="p" r="2.6"><animateMotion dur="3.4s" repeatCount="indefinite" path="M160 160 L160 66"/></circle>
+      <circle class="p" r="2.2"><animateMotion dur="4.1s" repeatCount="indefinite" path="M160 160 L248 196"/></circle>
+      <circle class="p" r="2"><animateMotion dur="3.8s" repeatCount="indefinite" path="M160 160 L72 212"/></circle>
+      <circle class="p" r="2.4"><animateMotion dur="4.6s" repeatCount="indefinite" path="M88 96 L238 104"/></circle>
+      <circle class="p" r="2"><animateMotion dur="3.1s" repeatCount="indefinite" path="M160 252 L72 212"/></circle>
+    </svg>
+    <div class="intro-copy">
+      <p class="intro-kicker">مشروع بحث مدرسي · الصف الثاني بكالوريا</p>
+      <h1 class="intro-title" id="introTitle" data-text="التسلسل الهيكلي لتقنيات الذكاء الاصطناعي"></h1>
+      <p class="intro-sub">مدرسة دندرة الثانوية · مجموعة من خمسة طلاب</p>
+    </div>
+  </div>
+  <div class="intro-actions">
+    <button class="intro-start" type="button" id="introStart">ابدأ</button>
+    <button class="intro-skip" type="button" id="introSkip">تخطي المقدمة</button>
+  </div>
+</div>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html" aria-label="الصفحة الرئيسية">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="18" r="2.4"/>
+          <path d="M10.4 6.9 6.6 15.6M13.6 6.9l3.8 8.7M7.4 18h9.2"/>
+        </svg>
+      </span>
+      <span class="brand-txt"><b>التسلسل الهيكلي</b><small>البرمجة والذكاء الاصطناعي</small></span>
+    </a>
+    <nav class="nav" aria-label="صفحات الموقع">
+      <a href="index.html">الرئيسية</a>
+      <a href="student-1.html">1. القواعد</a>
+      <a href="student-2.html" class="is-current">2. التعلم الآلي</a>
+      <a href="student-3.html">3. الشبكات</a>
+      <a href="student-4.html">4. المقارنة</a>
+      <a href="student-5.html">5. التوليدي</a>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" id="themeBtn" type="button" aria-pressed="true" aria-label="تبديل الوضع الليلي" title="الوضع الليلي / النهاري">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+      </button>
+      <button class="icon-btn no-print" id="printBtn" type="button" aria-label="طباعة أو حفظ PDF" title="طباعة / PDF">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 8V4h10v4M7 17H5.5A1.5 1.5 0 0 1 4 15.5v-6A1.5 1.5 0 0 1 5.5 8h13A1.5 1.5 0 0 1 20 9.5v6a1.5 1.5 0 0 1-1.5 1.5H17"/><rect x="7" y="14" width="10" height="6.5" rx="1"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="slide hero" id="head" data-pp="page">
+  <div class="wrap">
+  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">01 / 06</span></div><div class="page-head">
+  <p class="eyebrow reveal"><span class="badge-num" style="width:26px;height:26px;font-size:11.5px">2</span>الطالب 2 · <span data-name-slot="2">اسم الطالب 2</span></p>
+  <h1 class="reveal" data-d="60">تدريب نموذج تعلم آلي لتصنيف البريد المزعج</h1>
+  <p class="lead reveal" data-d="120">التعلم الآلي: القاعدة تُستخرج من الأمثلة، والمبرمج يجهّز البيانات ويقيس النتائج.</p>
+  <div class="qbox reveal" data-d="180">
+    <p class="label">السؤال الفرعي</p>
+    <p>اشرح دور المبرمج في تدريب نموذج تعلم آلي بإشراف لتصنيف رسائل البريد المزعجة (جمع البيانات، تسميتها، التدريب، الاختبار)، ثم وضّح كيف تؤثر جودة البيانات المسمّاة في دقة التصنيف.</p>
+  </div>
+</div>
+  </div>
+</section>
+<section class="slide " id="supervised" data-pp="cont">
+  <div class="wrap">
+  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">02 / 06</span></div><div class="sec-head reveal">
+  <p class="kicker">الفرق بين الأسلوبين</p>
+  <h2>التعلم بإشراف والتعلم بدون إشراف</h2>
+</div>
+<div class="grid grid-2">
+  <div class="card prose reveal">
+    <p>في التعلم بإشراف النموذج بيتعلم من أمثلة معاها الإجابة الصحيحة: كل رسالة معاها تسمية «سبام» أو «ليس سبام». في التعلم بدون إشراف مفيش إجابات صحيحة، والنموذج بيحاول يلاقي مجموعات متشابهة في البيانات بنفسه.</p>
+    <p style="margin:0">في مكتبة scikit-learn، الفرق ظاهر في شكل البيانات نفسها: في التعلم بإشراف بتحدد المتغير الهدف y لكل عينة، وفي التعلم بدون إشراف y مش مطلوب. تصنيف البريد المزعج مشكلة تعلم بإشراف، لأن عندنا تسميات، وعايزين النموذج يتنبأ بتسمية رسالة جديدة.</p>
+  </div>
+  <div class="cmp-wrap reveal" data-d="90">
+    <table class="cmp">
+      <thead><tr><th>الوجه</th><th data-c="a">تعلم بإشراف</th><th data-c="b">تعلم بدون إشراف</th></tr></thead>
+      <tbody>
+        <tr><th>البيانات</th><td data-label="تعلم بإشراف">أمثلة + الإجابة الصحيحة (تسمية)</td><td data-label="تعلم بدون إشراف">أمثلة بدون تسمية</td></tr>
+        <tr><th>الهدف</th><td data-label="تعلم بإشراف">التنبؤ بتسمية أو قيمة</td><td data-label="تعلم بدون إشراف">اكتشاف مجموعات أو أنماط</td></tr>
+        <tr><th>مثال على البريد</th><td data-label="تعلم بإشراف">تصنيف الرسالة سبام أو ليست سبام</td><td data-label="تعلم بدون إشراف">تجميع الرسائل المتشابهة بدون أسماء</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+  </div>
+</section>
+<section class="slide alt" id="pipeline" data-pp="page">
+  <div class="wrap">
+  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">03 / 06</span></div><div class="sec-head reveal">
+  <p class="kicker">الشكل 1 · مسار التدريب</p>
+  <h2>دور المبرمج: من البيانات إلى النموذج</h2>
+  <p>المبرمج ما بيكتبش شرط لكل كلمة، لكنه يدير مسار كامل من البيانات الخام إلى نموذج منشور.</p>
+</div>
+<ol class="steps plain reveal">
+  <li class="step"><span class="b">01</span><span class="t">جمع البيانات</span><span class="d">رسائل حقيقية من النوعين، وبعدد كافي، ومن مصادر مسموح باستخدامها</span></li>
+  <li class="step"><span class="b">02</span><span class="t">التسمية</span><span class="d">تحديد كل رسالة كسبام أو ليست سبام — أهم خطوة، لأنها «القاعدة» التي يتعلمها النموذج</span></li>
+  <li class="step"><span class="b">03</span><span class="t">التنظيف والتجهيز</span><span class="d">تحويل النص لأرقام أو خصائص يقدر النموذج يشتغل عليها، وحذف التكرار</span></li>
+  <li class="step"><span class="b">04</span><span class="t">التقسيم</span><span class="d">جزء للتدريب وجزء للاختبار، والاختبار ما يتدربش عليه أبدًا</span></li>
+  <li class="step"><span class="b">05</span><span class="t">التدريب</span><span class="d">تشغيل خوارزمية التعلم على بيانات التدريب، وهي التي تعدّل النموذج، مش المبرمج</span></li>
+  <li class="step"><span class="b">06</span><span class="t">الاختبار والقياس</span><span class="d">قياس الدقة على بيانات الاختبار، وفصل الحجب الخطأ عن السبام الذي عدّى</span></li>
+  <li class="step"><span class="b">07</span><span class="t">النشر والمتابعة</span><span class="d">تشغيل النموذج على البريد الحقيقي، وإعادة التدريب لما تظهر أخطاء أو يتغير أسلوب الرسائل</span></li>
+</ol>
+<p class="fig-note reveal">كل خطوة من جمع البيانات للتقييم هي شغل المبرمج. الخطوة الخامسة وحدها هي التي يقوم بها النموذج: هو الذي يعدّل أوزانه أثناء التدريب.</p>
+  </div>
+</section>
+<section class="slide " id="quality" data-pp="page">
+  <div class="wrap">
+  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">04 / 06</span></div><div class="sec-head reveal">
+  <p class="kicker">جودة التسميات</p>
+  <h2>جودة البيانات المسمّاة وأثرها على الدقة</h2>
+  <p>التسمية هي مصدر المعرفة في هذا النهج. لو التسميات غلط، النموذج بيتعلم الغلط بثقة، وممكن يبان شغال على بيانات التدريب ويفشل على رسائل جديدة.</p>
+</div>
+<div class="grid grid-3">
+  <div class="card reveal"><h3 style="font-size:1rem;margin-bottom:8px">تسمية غلط</h3><p style="font-size:14.5px;color:var(--muted);margin:0">رسالة مهمة متسمّاة سبام، أو سبام واضح متسمّى عادي. النموذج بياخد الخطأ كأنه حقيقة.</p></div>
+  <div class="card reveal" data-d="80"><h3 style="font-size:1rem;margin-bottom:8px">عينات مش ممثلة</h3><p style="font-size:14.5px;color:var(--muted);margin:0">لو كل الأمثلة من نوع واحد من الرسائل، النموذج بيتعلم نمط ضيق ويفشل مع بقية الأنواع. ده استنتاج من منطق التدريب على الأمثلة، مش رقم من مصدر.</p></div>
+  <div class="card reveal" data-d="160"><h3 style="font-size:1rem;margin-bottom:8px">البيانات القديمة</h3><p style="font-size:14.5px;color:var(--muted);margin:0">أسلوب الرسائل المزعجة بيتغير، فالنموذج المدرّب على بيانات قديمة بيقل أداؤه مع الوقت.</p></div>
+</div>
+<div class="card prose reveal" data-d="120" style="margin-top:20px">
+  <p style="margin:0">ولهذا السبب الأنظمة الحقيقية بتعتبر البيانات نفسها مصدر خطر: ورقة Sculley وزملائه عن «الدين التقني المخفي» في أنظمة التعلم الآلي بتعدّد «الاعتماد على البيانات» كخطر خاص بأنظمة التعلم الآلي، لأن جودة المدخلات بتحدد جودة المخرجات، والتغير في العالم الخارجي بيأثر على النموذج بعد النشر.</p>
+</div>
+  </div>
+</section>
+<section class="slide " id="tie" data-pp="cont">
+  <div class="wrap">
+  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">05 / 06</span></div><div class="tie reveal">
+  <p class="label">الربط بالسؤال الرئيس</p>
+  <p>دور المبرمج هنا اتغيّر من كاتب قواعد إلى مسؤول عن البيانات والتقييم: هو ما بيكتبش شرط لكل كلمة، لكنه يقرر الأمثلة والتسميات والمقاييس، والنموذج هو الذي يستخرج القاعدة من الأمثلة. عشان كده الغلط بقى في التسميات والبيانات أكتر من الكود.</p>
+</div>
+  </div>
+</section>
+<section class="slide " id="sources" data-pp="page">
+  <div class="wrap">
+  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">06 / 06</span></div><div class="sec-head reveal">
+  <p class="kicker">المصادر</p>
+  <h2>مصادر هذه الصفحة</h2>
+  <p>كل ما ورد في الصفحة يمكن تتبعه إلى واحدة من هذه المصادر، وكل رابط مفتوح للمراجعة.</p>
+</div>
+<ol class="sources reveal">
+  <li class="src"><span class="n">1</span><span>
+    <span class="t">scikit-learn — Getting Started</span>
+    <span class="note">التعلم بإشراف يحتاج تحديد المتغير الهدف y لكل عينة، وبدون إشراف لا يحتاجه، مع خطوات تجهيز البيانات والتدريب والتقييم.</span>
+    <span class="u">https://scikit-learn.org/stable/getting_started.html</span>
+  </span></li>
+  <li class="src"><span class="n">2</span><span>
+    <span class="t">scikit-learn — Supervised learning</span>
+    <span class="note">توثيق أساليب التعلم بإشراف: التصنيف والانحدار وكيف يُقاس أداء المصنّف.</span>
+    <span class="u">https://scikit-learn.org/stable/supervised_learning.html</span>
+  </span></li>
+  <li class="src"><span class="n">3</span><span>
+    <span class="t">Sculley et al. — Hidden Technical Debt in ML Systems (NeurIPS 2015)</span>
+    <span class="note">بحث محكّم: الاعتماد على البيانات وتغير العالم الخارجي من أخطار أنظمة التعلم الآلي، وتكاليف صيانتها مستمرة.</span>
+    <span class="u">https://proceedings.neurips.cc/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html</span>
+  </span></li>
+  <li class="src"><span class="n">4</span><span>
+    <span class="t">Google for Developers — Classification: Accuracy, recall, precision</span>
+    <span class="note">يشرح مقاييس تقييم المصنّف، وأن الدقة وحدها مضللة عند اختلال توزيع الفئات، فتُقاس معها الاستدعاء والإحكام.</span>
+    <span class="u">https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall</span><span class="where">يستخدم في: قياس دقة التصنيف وفصل أنواع الأخطاء</span>
+  </span></li>
+  <li class="src"><span class="n">5</span><span>
+    <span class="t">scikit-learn — Feature extraction</span>
+    <span class="note">تحويل النص إلى متجهات خصائص رقمية (حزمة الكلمات وTF-IDF) قبل أي تدريب على النص.</span>
+    <span class="u">https://scikit-learn.org/stable/modules/feature_extraction.html</span><span class="where">يستخدم في: خطوة تحويل النص إلى أرقام</span>
+  </span></li>
+</ol>
+<div class="pager"><a class="prev" href="student-1.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>1. القواعد الصريحة</a><a class="next" href="student-3.html">3. الشبكات العصبية<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></a></div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <span>التسلسل الهيكلي لتقنيات الذكاء الاصطناعي · مشروع بحث مادة البرمجة والذكاء الاصطناعي · <span data-group="year">2026 / 2027</span></span>
+    <span class="foot-links">
+      <a href="index.html">الرئيسية</a>
+      <a href="student-4.html">المقارنة</a>
+      <a href="student-5.html">الخلاصة</a>
+    </span>
+  </div>
+</footer>
+<script src="group.js?v=22"></script>
+<script src="app.js?v=22"></script>
+</body>
+</html>
