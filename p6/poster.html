@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>بطاقة معلومات — الشهادات الرقمية وسلطات التصديق</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  @page{size:A4 portrait;margin:0}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    width:210mm;height:297mm;background:#081126;color:#F4F7FF;
+    font-family:'Tajawal','Segoe UI',sans-serif;font-size:8.4pt;line-height:1.55;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;overflow:hidden;
+  }
+  .sheet{width:210mm;height:297mm;padding:7.5mm 8mm 6mm;display:flex;flex-direction:column;gap:2.5mm;
+    background:
+      radial-gradient(60% 34% at 88% 0%,rgba(69,215,245,.16),transparent 70%),
+      radial-gradient(50% 30% at 6% 4%,rgba(154,131,255,.14),transparent 70%),
+      #081126}
+  h1,h2,h3{font-family:'Cairo','Segoe UI',sans-serif;margin:0;line-height:1.25;letter-spacing:-.2px}
+  p{margin:0}
+  .head{border-bottom:1px solid #294366;padding-bottom:2.6mm;display:flex;flex-direction:column;gap:1.2mm}
+  .kicker{display:flex;align-items:center;justify-content:space-between;font-size:7.2pt;color:#93A3C4}
+  .kicker b{color:#45D7F5;font-weight:700}
+  .head h1{font-size:19.5pt;font-weight:900;line-height:1.18}
+  .head h1 span{color:#45D7F5;display:block;font-size:15pt;margin-top:.6mm}
+  .head .sub{font-size:8pt;color:#C9D4EC}
+  .head .sub b{color:#F4F7FF}
+  .row{display:grid;gap:4mm}
+  .two{grid-template-columns:1.05fr .95fr}
+  .box{background:#122342;border:1px solid #223B5C;border-radius:3.6mm;padding:2.8mm 3.2mm}
+  .box h2{font-size:9.6pt;margin-bottom:1.6mm}
+  .box h2 em{font-style:normal;color:#F5C66B;font-size:7pt;font-family:'Tajawal';display:block;font-weight:400;margin-bottom:.6mm}
+  .box p{color:#C9D4EC}
+  .box p+p{margin-top:1.2mm}
+  .lead{font-size:8.6pt;line-height:1.7;color:#F4F7FF}
+  /* chain */
+  .chain{display:flex;flex-direction:column;gap:0;margin-top:1mm}
+  .node{display:grid;grid-template-columns:auto 1fr;gap:2.6mm;align-items:center;
+    border:1px solid #223B5C;border-radius:3mm;padding:2.2mm 2.6mm;background:#0D1932}
+  .node .ic{width:7mm;height:7mm;border-radius:2mm;display:grid;place-items:center;font-family:'Cairo';font-weight:800;
+    font-size:8pt;background:rgba(69,215,245,.16);color:#45D7F5;border:1px solid rgba(69,215,245,.4)}
+  .node.b .ic{background:rgba(154,131,255,.16);color:#9A83FF;border-color:rgba(154,131,255,.4)}
+  .node.c .ic{background:rgba(100,230,193,.16);color:#64E6C1;border-color:rgba(100,230,193,.4)}
+  .node b{display:block;font-family:'Cairo';font-size:8.4pt}
+  .node span{display:block;font-size:6.9pt;color:#93A3C4;line-height:1.45}
+  .link{display:flex;align-items:center;gap:1.6mm;padding:1mm 0 1mm 2mm;font-size:6.8pt;color:#93A3C4}
+  .link i{width:0;height:0;border-left:2.2mm solid transparent;border-right:2.2mm solid transparent;border-top:2.4mm solid #45D7F5;opacity:.75;display:block;transform:rotate(0)}
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:2mm;margin-top:1.4mm}
+  .step{border:1px solid #223B5C;border-radius:2.6mm;padding:2mm 1.6mm;background:#0D1932;text-align:center}
+  .step b{display:block;font-family:'Cairo';font-size:7.4pt;margin-bottom:.8mm}
+  .step u{display:inline-grid;place-items:center;width:5mm;height:5mm;border-radius:50%;background:#45D7F5;color:#081126;
+    font-family:'Cairo';font-weight:800;font-size:6.6pt;text-decoration:none;margin-bottom:1mm}
+  .step span{font-size:6.3pt;color:#93A3C4;line-height:1.4;display:block}
+  .step:nth-child(2) u{background:#9A83FF}.step:nth-child(3) u{background:#F5C66B}
+  .step:nth-child(4) u{background:#64E6C1}.step:nth-child(5) u{background:#FF7FA8}
+  /* proves / not */
+  .pf{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+  .card{border-radius:3.6mm;padding:2.8mm 3mm;border:1px solid #223B5C;background:#122342}
+  .card.yes{border-color:rgba(100,230,193,.45);background:linear-gradient(160deg,rgba(100,230,193,.09),#122342)}
+  .card.no{border-color:rgba(255,127,168,.45);background:linear-gradient(160deg,rgba(255,127,168,.09),#122342)}
+  .card h3{font-size:9pt;margin-bottom:1.6mm;display:flex;align-items:center;gap:1.6mm}
+  .card.yes h3{color:#64E6C1}.card.no h3{color:#FF7FA8}
+  .card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:1.3mm}
+  .card li{display:grid;grid-template-columns:auto 1fr;gap:1.6mm;font-size:7.3pt;color:#C9D4EC;line-height:1.5}
+  .card li em{font-style:normal;font-weight:700;color:#F4F7FF}
+  .dot{width:3.4mm;height:3.4mm;border-radius:50%;display:grid;place-items:center;font-size:5.6pt;font-weight:800;color:#081126;margin-top:.4mm}
+  .yes .dot{background:#64E6C1}.no .dot{background:#FF7FA8}
+  /* numbers */
+  .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:2.6mm}
+  .num{border:1px solid #223B5C;border-radius:3mm;padding:2mm 2.4mm;background:#0D1932;position:relative;overflow:hidden}
+  .num::before{content:"";position:absolute;inset-block-start:0;inset-inline-start:0;width:100%;height:.8mm;background:#45D7F5;opacity:.85}
+  .num:nth-child(2)::before{background:#9A83FF}.num:nth-child(3)::before{background:#F5C66B}.num:nth-child(4)::before{background:#64E6C1}
+  .num b{display:block;font-family:'Cairo';font-weight:900;font-size:14pt;line-height:1.05;color:#45D7F5}
+  .num:nth-child(2) b{color:#9A83FF}.num:nth-child(3) b{color:#F5C66B}.num:nth-child(4) b{color:#64E6C1}
+  .num span{display:block;font-size:6.4pt;color:#93A3C4;line-height:1.45;margin-top:.8mm}
+  /* footer */
+  .foot{margin-top:auto;border-top:1px solid #294366;padding-top:2.2mm;display:flex;flex-direction:column;gap:1.1mm}
+  .foot .t{font-size:7pt;color:#F5C66B;font-weight:700;font-family:'Cairo'}
+  .srcs{display:grid;grid-template-columns:1fr 1fr;gap:.9mm 5mm;font-size:5.9pt;color:#C9D4EC}
+  .srcs div{line-height:1.35;direction:ltr;text-align:right}
+  .srcs span{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Menlo,monospace;font-size:5.3pt;color:#93A3C4;
+    overflow-wrap:anywhere;display:inline}
+  .sign{display:flex;justify-content:space-between;align-items:center;font-size:6.2pt;color:#93A3C4;margin-top:1mm}
+  .sign b{color:#F4F7FF;font-family:'Cairo';font-size:6.8pt}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="head">
+    <div class="kicker"><span><b>مشروع 6</b> · آليات التشفير والمصادقة وتأمين الاتصال عبر الإنترنت (HTTPS/TLS)</span><span>الطالب 3</span></div>
+    <h1>الشهادات الرقمية وسلطات التصديق <span>ومن يثبت هوية الموقع؟</span></h1>
+    <div class="sub"><b>محمد الصباح</b> · مدرسة دندرة الثانوية · الصف الثاني بكالوريا · مادة البرمجة والذكاء الاصطناعي · 2026 / 2027</div>
+  </header>
+
+  <div class="row two">
+    <div class="box">
+      <h2><em>السؤال الفرعي</em>اشرح دور الشهادات الرقمية وسلطات التصديق (CA) في إثبات هوية الموقع، وماذا تعني علامة القفل.</h2>
+      <p class="lead">التشفير لوحده مش هوية: أي حد يقدر يولّد مفتاح ويعمل اتصال مشفّر. اللي بيثبت الهوية هو <b>شهادة</b> صادرة من <b>سلطة تصديق</b> موثوقة، بتشهد إن المفتاح العام ده بتاع النطاق ده.</p>
+      <p>المتصفح ما بيسألش الموقع «إنت مين؟»؛ بيقرأ الشهادة، ويمشي في سلسلة التوقيعات لحد شهادة جذر موجودة عنده من الأصل، ويتحقق من التواريخ والأسماء، وبعدها بس بيفتح القناة المشفّرة.</p>
+      <p style="color:#93A3C4">علامة القفل بتقول: <b style="color:#F4F7FF">الاتصال محمي والشهادة سليمة</b>. مش بتقول إن الموقع أمين.</p>
+    </div>
+
+    <div class="box">
+      <h2><em>الشكل 1</em>سلسلة الشهادات: من الجذر إلى الموقع</h2>
+      <div class="chain">
+        <div class="node"><span class="ic">1</span><div><b>شهادة سلطة الجذر</b><span>موجودة في مخزن المتصفح أو النظام، وهي نقطة الثقة الوحيدة.</span></div></div>
+        <div class="link"><i></i><span>توقّع بمفتاح الجذر الخاص</span></div>
+        <div class="node b"><span class="ic">2</span><div><b>شهادة وسيطة</b><span>سلطة تصديق موقّعة من الجذر، وهي اللي بتوقّع شهادات المواقع.</span></div></div>
+        <div class="link"><i></i><span>توقّع بمفتاح الوسيط الخاص</span></div>
+        <div class="node c"><span class="ic">3</span><div><b>شهادة الموقع</b><span>النطاق والمفتاح العام ونافذة الصلاحية وقائمة الأسماء.</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2><em>الشكل 2</em>خمس خطوات يتحقق منها المتصفح قبل فتح الصفحة</h2>
+    <div class="steps">
+      <div class="step"><u>1</u><b>جمع السلسلة</b><span>السيرفر يبعت شهادته والوسيطة.</span></div>
+      <div class="step"><u>2</u><b>جذر موثوق</b><span>آخر شهادة موجودة في مخزن المتصفح.</span></div>
+      <div class="step"><u>3</u><b>فحص التوقيعات</b><span>كل شهادة يتحقق توقيعها بالأعلى منها.</span></div>
+      <div class="step"><u>4</u><b>التواريخ</b><span>الوقت الحالي داخل نافذة الصلاحية.</span></div>
+      <div class="step"><u>5</u><b>مطابقة الاسم</b><span>النطاق موجود في قائمة الأسماء، والشهادة غير ملغاة.</span></div>
+    </div>
+  </div>
+
+  <div class="pf">
+    <div class="card yes">
+      <h3>القفل بيثبتها</h3>
+      <ul>
+        <li><em class="dot">✓</em><span><em>القناة مشفّرة</em> بين المتصفح والسيرفر، ومحدش في نص الشبكة بيقراها أو يعدّلها.</span></li>
+        <li><em class="dot">✓</em><span><em>الهوية:</em> اللي بيكلمك بيتحكم في النطاق المكتوب، وسلطة موثوقة شهدت بده.</span></li>
+        <li><em class="dot">✓</em><span><em>السلامة:</em> المحتوى اللي وصلك ما اتغيّرش في الطريق.</span></li>
+      </ul>
+    </div>
+    <div class="card no">
+      <h3>القفل مش بيثبتها</h3>
+      <ul>
+        <li><em class="dot">✕</em><span><em>أمانة الموقع:</em> تقريبًا كل مواقع التصيّد بتستخدم HTTPS وبالتالي بتعرض القفل.</span></li>
+        <li><em class="dot">✕</em><span><em>هوية صاحب الموقع:</em> شهادات التحقق من النطاق مش بتفحص كيان قانوني.</span></li>
+        <li><em class="dot">✕</em><span><em>حسن استخدام بياناتك</em> بعد ما توصل، ولا صحة المحتوى.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="nums">
+    <div class="num"><b>200</b><span>يوم أقصى صلاحية لشهادة موقع بموجب متطلبات CA/B Forum، سارية من 15 مارس 2026.</span></div>
+    <div class="num"><b>11%</b><span>فقط فهموا المعنى الدقيق لأيقونة القفل في بحث Chrome سنة 2021.</span></div>
+    <div class="num"><b>117</b><span>إصدار Chrome اللي استبدل القفل بأيقونة إعدادات، سبتمبر 2023.</span></div>
+    <div class="num"><b>3</b><span>مستويات نموذجية: جذر، ووسيطة، وشهادة الموقع.</span></div>
+  </div>
+
+  <div class="box">
+    <h2><em>تطبيق عملي</em>ثلاثة أسئلة قبل ما تكتب أي بيانات في موقع</h2>
+    <div class="steps" style="grid-template-columns:repeat(3,1fr)">
+      <div class="step" style="text-align:right;padding:2.2mm 2.4mm"><u style="background:#45D7F5">1</u><b>هل الاتصال مشفّر؟</b><span>شوف HTTPS والشهادة سليمة، ومفيش تحذير على الشاشة.</span></div>
+      <div class="step" style="text-align:right;padding:2.2mm 2.4mm"><u style="background:#9A83FF">2</u><b>هل النطاق هو اللي أعرفه؟</b><span>اقرأ النطاق حرف بحرف: القفل مش بيقول مين الموقع.</span></div>
+      <div class="step" style="text-align:right;padding:2.2mm 2.4mm"><u style="background:#F5C66B">3</u><b>هل الموقع محتاج المعلومة؟</b><span>لو الطلب مش منطقي أو مستعجل، متبعتش، مهما كان القفل موجود.</span></div>
+    </div>
+  </div>
+
+  <div class="box" style="border-color:rgba(69,215,245,.45);background:linear-gradient(160deg,rgba(69,215,245,.09),#122342)">
+    <h2 style="color:#45D7F5">الخلاصة</h2>
+    <p style="font-size:8.2pt;color:#F4F7FF">الشهادة بتحوّل المفتاح العام من رقم مجهول إلى مفتاح منسوب لنطاق معيّن، بفضل توقيع سلطة تصديق موثوقة. علامة القفل بتعبّر عن نجاح التحقق ده وعن تشفير القناة. السؤال «هل أدّي بياناتي للموقع ده؟» محتاج قراءة النطاق والمحتوى والطلب نفسه، مش الشريط.</p>
+  </div>
+
+  <footer class="foot">
+    <div class="t">المصادر — كل رقم وجملة في البطاقة لها أصل مفتوح</div>
+    <div class="srcs">
+      <div>RFC 5280 — X.509 PKI <span>· rfc-editor.org/rfc/rfc5280</span></div>
+      <div>RFC 8446 — TLS 1.3 <span>· rfc-editor.org/rfc/rfc8446</span></div>
+      <div>CA/Browser Forum — Baseline Requirements <span>· cabforum.org</span></div>
+      <div>Chromium Blog — An Update on the Lock Icon <span>· blog.chromium.org</span></div>
+      <div>Let's Encrypt — How It Works <span>· letsencrypt.org/how-it-works</span></div>
+      <div>Mozilla Support — اتصال آمن؟ <span>· support.mozilla.org</span></div>
+    </div>
+    <div class="sign"><span>النسخة الكاملة بالمخططات التفاعلية: qwaszxcvb349-arch.github.io/pbl-ai-hierarchy/p6/</span><span><b>مشروع 6</b> · 2026 / 2027</span></div>
+  </footer>
+
+</div>
+</body>
+</html>
