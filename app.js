@@ -6,7 +6,6 @@
   var html = document.documentElement;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce) html.classList.add("no-motion");
-  if (/[?&]print=1/.test(location.search)) document.body.classList.add("print-mode");
 
   /* ---------- theme ---------- */
   var KEY = "pbl-theme";
@@ -23,42 +22,13 @@
   if (tb) tb.addEventListener("click", function () {
     setTheme(html.getAttribute("data-theme") === "dark" ? "light" : "dark");
   });
-  /* ---------- print / deck mode: fit every section to one 16:9 slide ---------- */
-  function fitSlides() {
-    var slides = document.querySelectorAll(".slide");
-    slides.forEach(function (s) {
-      var wrap = s.querySelector(".wrap");
-      if (!wrap) return;
-      s.style.setProperty("--fit", "1");
-      var cs = getComputedStyle(s);
-      var avail = s.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-      var need = wrap.scrollHeight;
-      var f = need > avail && need > 0 ? Math.max(0.6, Math.floor((avail / need) * 100) / 100) : 1;
-      s.style.setProperty("--fit", f);
-    });
-  }
-  function goPrint() {
-    document.body.classList.add("print-mode");
-    fitSlides();
-    setTimeout(function () { window.print(); }, 120);
-  }
+  /* ---------- print: A4 portrait, one section per page ---------- */
+  function goPrint() { finishTyping(); window.print(); }
   document.querySelectorAll("#printBtn, [data-print]").forEach(function (b) {
     b.addEventListener("click", function (e) { e.preventDefault(); goPrint(); });
   });
-  window.addEventListener("beforeprint", function () {
-    document.body.classList.add("print-mode");
-    fitSlides();
-  });
-  window.addEventListener("afterprint", function () {
-    if (!/[?&]print=1/.test(location.search)) {
-      document.body.classList.remove("print-mode");
-      document.querySelectorAll(".slide").forEach(function (s) { s.style.setProperty("--fit", "1"); });
-    }
-  });
-  if (document.body.classList.contains("print-mode")) {
-    fitSlides();
-    window.addEventListener("load", fitSlides);
-  }
+  window.addEventListener("beforeprint", finishTyping);
+  if (/[?&]print=1/.test(location.search)) setTimeout(goPrint, 700);
 
   /* ---------- names ---------- */
   var NK = "pbl-names";
@@ -186,10 +156,16 @@
   }
 
   /* ---------- typing code block ---------- */
+  var typed = [];
+  function finishTyping() {
+    typed.forEach(function (o) { o.el.innerHTML = o.html; });
+  }
+  window.__pblFinishTyping = finishTyping;
   function typeCode(pre) {
     if (pre.dataset.done) return;
     pre.dataset.done = "1";
     var finalHTML = pre.innerHTML;
+    typed.push({ el: pre, html: finalHTML });
     var text = pre.textContent;
     if (reduce) return;
     pre.textContent = "";
