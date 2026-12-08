@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الطالب 2: التعلم الآلي وتدريب نموذج لتصنيف البريد المزعج</title>
+<meta name="description" content="دور المبرمج في تدريب نموذج تعلم آلي بإشراف لتصنيف البريد المزعج: جمع البيانات وتسميتها وتدريبها واختبارها، وأثر جودة البيانات المسمّاة على الدقة.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand">مشروع البحث: التسلسل الهيكلي لتقنيات الذكاء الاصطناعي
+      <span>البرمجة والذكاء الاصطناعي · الصف الثاني بكالوريا 2026/2027 · الدرس 1-2</span>
+    </div>
+    <nav class="main" aria-label="صفحات المشروع">
+      <a href="index.html">الرئيسية</a>
+      <a href="student-1.html">1. القواعد الصريحة</a>
+      <a href="student-2.html" aria-current="page">2. التعلم الآلي</a>
+      <a href="student-3.html">3. الشبكات العصبية</a>
+      <a href="student-4.html">4. المقارنة</a>
+      <a href="student-5.html">5. الذكاء التوليدي</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p><span class="tag">الطالب 2</span><span class="tag role">التعلم الآلي</span><span class="name-slot is-empty" data-name-slot="2"></span></p>
+    <h1>تدريب نموذج تعلم آلي لتصنيف البريد المزعج</h1>
+
+    <div class="card question">
+      <h2>السؤال الفرعي</h2>
+      <p>اشرح دور المبرمج في تدريب نموذج تعلم آلي بإشراف لتصنيف رسائل البريد المزعجة (جمع البيانات، تسميتها، التدريب، الاختبار)، ثم وضّح كيف تؤثر جودة البيانات المسمّاة في دقة التصنيف.</p>
+    </div>
+
+    <h2>الفرق بين التعلم بإشراف وبدون إشراف</h2>
+    <p>في التعلم بإشراف النموذج بيتعلم من أمثلة معاها الإجابة الصحيحة: كل رسالة معاها تسمية «سبام» أو «ليس سبام». في التعلم بدون إشراف مفيش إجابات صحيحة، والنموذج بيحاول يلاقي مجموعات متشابهة في البيانات بنفسه.</p>
+    <p>في مكتبة scikit-learn، الفرق ظاهر في شكل البيانات نفسها: في التعلم بإشراف بتحدد المتغير الهدف y لكل عينة، وفي التعلم بدون إشراف y مش مطلوب. تصنيف البريد المزعج مشكلة تعلم بإشراف، لأن عندنا تسميات، وعايزين النموذج يتنبأ بتسمية رسالة جديدة.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th scope="col">الوجه</th><th scope="col">تعلم بإشراف</th><th scope="col">تعلم بدون إشراف</th></tr></thead>
+        <tbody>
+          <tr><td>البيانات</td><td>أمثلة + الإجابة الصحيحة (تسمية)</td><td>أمثلة بدون تسمية</td></tr>
+          <tr><td>الهدف</td><td>التنبؤ بتسمية أو قيمة</td><td>اكتشاف مجموعات أو أنماط</td></tr>
+          <tr><td>مثال على البريد</td><td>تصنيف الرسالة سبام أو ليست سبام</td><td>تجميع الرسائل المتشابهة بدون أسماء</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>دور المبرمج: من البيانات للنموذج</h2>
+    <ol>
+      <li><strong>جمع البيانات:</strong> رسائل حقيقية من النوعين، وبعدد كافي، ومن مصادر مسموح باستخدامها.</li>
+      <li><strong>التسمية:</strong> تحديد كل رسالة كسبام أو ليست سبام. دي أهم خطوة، لأنها هي «القاعدة» اللي النموذج هيتعلمها.</li>
+      <li><strong>التنظيف والتجهيز:</strong> تحويل النص لأرقام أو خصائص يقدر النموذج يشتغل عليها، وحذف التكرار.</li>
+      <li><strong>التقسيم:</strong> جزء للتدريب وجزء للاختبار، والاختبار ما يتدربش عليه أبدًا.</li>
+      <li><strong>التدريب:</strong> تشغيل خوارزمية التعلم على بيانات التدريب، وهي التي تعدّل النموذج، مش المبرمج.</li>
+      <li><strong>الاختبار والقياس:</strong> قياس الدقة على بيانات الاختبار، وفصل الحجب الخطأ (رسالة مهمة اتحجبت) عن السبام الذي عدّى.</li>
+      <li><strong>النشر والمتابعة:</strong> تشغيل النموذج على البريد الحقيقي، وإعادة التدريب لما تظهر أخطاء أو يتغير أسلوب الرسائل.</li>
+    </ol>
+
+    <h2>الشكل: مسار التدريب</h2>
+    <figure>
+      <svg viewBox="0 0 720 600" role="img" aria-label="مخطط: رسائل خام، ثم تسمية يدوية، ثم تقسيم لتدريب واختبار، ثم تدريب النموذج، ثم تقييم، ثم نشر، مع سهم رجوع لإعادة التدريب عند الأخطاء">
+        <defs>
+          <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#5a6a7a"></path>
+          </marker>
+        </defs>
+        <rect x="240" y="10" width="240" height="50" rx="10" fill="#e8f1f7" stroke="#1f5f8b"></rect>
+        <text x="360" y="41" text-anchor="middle" font-size="16" fill="#15202b">رسائل بريد خام</text>
+        <line x1="360" y1="60" x2="360" y2="86" stroke="#5a6a7a" stroke-width="2" marker-end="url(#a2)"></line>
+
+        <rect x="180" y="86" width="360" height="54" rx="10" fill="#ffffff" stroke="#1f5f8b"></rect>
+        <text x="360" y="119" text-anchor="middle" font-size="16" fill="#15202b">تسمية يدوية: سبام / ليست سبام</text>
+        <line x1="360" y1="140" x2="360" y2="166" stroke="#5a6a7a" stroke-width="2" marker-end="url(#a2)"></line>
+
+        <rect x="180" y="166" width="360" height="54" rx="10" fill="#ffffff" stroke="#1f5f8b"></rect>
+        <text x="360" y="199" text-anchor="middle" font-size="16" fill="#15202b">تقسيم: بيانات تدريب وبيانات اختبار</text>
+        <line x1="360" y1="220" x2="360" y2="246" stroke="#5a6a7a" stroke-width="2" marker-end="url(#a2)"></line>
+
+        <rect x="200" y="246" width="320" height="54" rx="10" fill="#f1ecfa" stroke="#4a3b7a"></rect>
+        <text x="360" y="279" text-anchor="middle" font-size="16" fill="#15202b">تدريب النموذج على الأمثلة</text>
+        <line x1="360" y1="300" x2="360" y2="326" stroke="#5a6a7a" stroke-width="2" marker-end="url(#a2)"></line>
+
+        <rect x="180" y="326" width="360" height="54" rx="10" fill="#fdf3e3" stroke="#8a5a12"></rect>
+        <text x="360" y="359" text-anchor="middle" font-size="16" fill="#15202b">اختبار على بيانات ما شافهاش</text>
+        <line x1="360" y1="380" x2="360" y2="406" stroke="#5a6a7a" stroke-width="2" marker-end="url(#a2)"></line>
+
+        <rect x="220" y="406" width="280" height="54" rx="10" fill="#eef7f2" stroke="#2f7d5a"></rect>
+        <text x="360" y="439" text-anchor="middle" font-size="16" fill="#15202b">نشر النموذج على البريد</text>
+
+        <path d="M500 433 L560 433 L560 60 L480 60" fill="none" stroke="#8a5a12" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a2)"></path>
+        <text x="578" y="250" font-size="14" fill="#8a5a12" transform="rotate(90 578 250)" text-anchor="middle">أخطاء جديدة؟ بيانات وتسمية وإعادة تدريب</text>
+
+        <text x="360" y="500" text-anchor="middle" font-size="15" fill="#5a6a7a">كل خطوة من جمع البيانات للتقييم هي شغل المبرمج</text>
+        <text x="360" y="526" text-anchor="middle" font-size="15" fill="#5a6a7a">النموذج نفسه هو الذي يعدّل أوزانه أثناء التدريب</text>
+      </svg>
+      <figcaption>مسار التدريب: المبرمج يجهّز الأمثلة والتسميات ويقيس النتائج، والخوارزمية هي التي تبني النموذج من الأمثلة.</figcaption>
+    </figure>
+
+    <h2>جودة البيانات المسمّاة وأثرها على الدقة</h2>
+    <p>التسمية هي مصدر المعرفة في هذا النهج. لو التسميات غلط، النموذج بيتعلم الغلط بثقة، وممكن يبان شغال على بيانات التدريب ويفشل على رسائل جديدة. وثلاث مشاكل بتتكرر:</p>
+    <ul>
+      <li><strong>تسمية غلط:</strong> رسالة مهمة متسمّاة سبام، أو سبام واضح متسمّى عادي. النموذج بياخد الخطأ كأنه حقيقة.</li>
+      <li><strong>عينات مش ممثلة:</strong> لو كل الأمثلة من نوع واحد من الرسائل، النموذج بيتعلم نمط ضيق ويفشل مع بقية الأنواع. ده استنتاج من منطق التدريب على الأمثلة، مش رقم من مصدر.</li>
+      <li><strong>البيانات القديمة:</strong> أسلوب الرسائل المزعجة بيتغير، فالنموذج المدرّب على بيانات قديمة بيقل أداؤه مع الوقت.</li>
+    </ul>
+    <p>ولهذا السبب الأنظمة الحقيقية بتعتبر البيانات نفسها مصدر خطر: ورقة Sculley وزملائه عن «الدين التقني المخفي» في أنظمة التعلم الآلي بتعدّد «الاعتماد على البيانات» كخطر خاص بأنظمة التعلم الآلي، لأن جودة المدخلات بتحدد جودة المخرجات، والتغير في العالم الخارجي بيأثر على النموذج بعد النشر.</p>
+
+    <div class="card link-main">
+      <h3>الربط بالسؤال الرئيس</h3>
+      <p>دور المبرمج هنا اتغيّر من كاتب قواعد إلى مسؤول عن البيانات والتقييم: هو ما بيكتبش شرط لكل كلمة، لكنه يقرر الأمثلة والتسميات والمقاييس، والنموذج هو الذي يستخرج القاعدة من الأمثلة. عشان كده الغلط بقى في التسميات والبيانات أكتر من الكود.</p>
+    </div>
+
+    <div class="sources">
+      <h2>المصادر</h2>
+      <ol>
+        <li><a href="https://scikit-learn.org/stable/getting_started.html">scikit-learn: Getting Started</a><span class="why">توثيق المكتبة: التعلم بإشراف يحتاج تحديد المتغير الهدف y لكل عينة، والتعلم بدون إشراف لا يحتاجه، ويعرض خطوات تجهيز البيانات والتدريب والتقييم.</span></li>
+        <li><a href="https://proceedings.neurips.cc/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html">Sculley et al., Hidden Technical Debt in Machine Learning Systems (NeurIPS 2015)</a><span class="why">بحث محكّم: يعدّد «الاعتماد على البيانات» والتغير في العالم الخارجي كأخطار خاصة بأنظمة التعلم الآلي، ويشرح أن النجاح السريع في هذه الأنظمة بيجيب تكاليف صيانة مستمرة.</span></li>
+      </ol>
+    </div>
+
+    <div class="pager">
+      <a href="student-1.html"><small>السابق</small>1. القواعد الصريحة</a>
+      <a class="next" href="student-3.html"><small>التالي</small>3. الشبكات العصبية</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">مشروع بحث مادة البرمجة والذكاء الاصطناعي · الصف الثاني بكالوريا · 2026/2027.</div>
+</footer>
+<script src="group.js"></script>
+</body>
+</html>
