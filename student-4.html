@@ -1,110 +1,152 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الطالب 4: مقارنة دور المبرمج في النهجين</title>
-<meta name="description" content="مقارنة بين البرمجة التقليدية بالقواعد الصريحة وتدريب نموذج تعلم آلي على تصنيف البريد المزعج: المهام، المدخلات، الجهد، الدقة، قابلية التفسير.">
+<title>الطالب 4 — مقارنة دور المبرمج في النهجين</title>
+<meta name="description" content="جدول مقارنة بين القواعد الصريحة وتدريب نموذج تعلم آلي: المهام، المدخلات، الجهد والتحديث، الدقة، قابلية التفسير، ومكان الخطأ.">
+<meta name="theme-color" content="#1D2060">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>(function(){try{var t=localStorage.getItem('pbl-theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
-<header class="site">
-  <div class="wrap">
-    <div class="brand">مشروع البحث: التسلسل الهيكلي لتقنيات الذكاء الاصطناعي
-      <span>البرمجة والذكاء الاصطناعي · الصف الثاني بكالوريا 2026/2027 · الدرس 1-2</span>
-    </div>
-    <nav class="main" aria-label="صفحات المشروع">
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="5.5" cy="6" r="2.2"></circle><circle cx="5.5" cy="18" r="2.2"></circle><circle cx="18.5" cy="12" r="2.2"></circle>
+          <path d="M7.7 6.9 16.3 11M7.7 17.1 16.3 13"></path>
+        </svg>
+      </span>
+      <span class="brand-txt"><b>التسلسل الهيكلي</b><small>البرمجة والذكاء الاصطناعي</small></span>
+    </a>
+    <nav class="nav" aria-label="صفحات المشروع">
       <a href="index.html">الرئيسية</a>
       <a href="student-1.html">1. القواعد الصريحة</a>
       <a href="student-2.html">2. التعلم الآلي</a>
       <a href="student-3.html">3. الشبكات العصبية</a>
-      <a href="student-4.html" aria-current="page">4. المقارنة</a>
+      <a href="student-4.html" class="is-current" aria-current="page">4. المقارنة</a>
       <a href="student-5.html">5. الذكاء التوليدي</a>
     </nav>
+    <button class="theme-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="تبديل الوضع الليلي">
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"></path></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.2 8.2 0 1 0 10.5 10.5Z"></path></svg>
+    </button>
   </div>
 </header>
 
 <main id="main">
   <div class="wrap">
-    <p><span class="tag">الطالب 4</span><span class="tag role">المقارنة</span><span class="name-slot is-empty" data-name-slot="4"></span></p>
-    <h1>مقارنة دور المبرمج في النهجين</h1>
+    <div class="page-head">
+      <p class="eyebrow"><span class="badge-num">4</span> الطالب 4 <span data-name-slot="4"></span></p>
+      <h1>مقارنة دور المبرمج في النهجين</h1>
+      <p class="lead">ستة معايير تحدّد الفرق العملي بين كتابة القواعد صراحةً وتدريب نموذج تعلم آلي.</p>
+    </div>
 
-    <div class="card question">
-      <h2>السؤال الفرعي</h2>
+    <aside class="qbox" data-reveal>
+      <p class="label">السؤال الفرعي</p>
       <p>قارن بين دور المبرمج في كتابة القواعد صراحةً ودوره في تدريب نموذج تعلم آلي عند حل مشكلة تصنيف البريد المزعج، من حيث المعايير التي حددها الإطار: المهام الرئيسة، ونوع المدخلات (قواعد أم بيانات)، ومعهما الجهد والدقة وقابلية التفسير.</p>
+    </aside>
+
+    <div class="stack" style="margin-top:26px">
+      <div class="card" data-reveal>
+        <p class="label">جدول 1 · المقارنة بستة معايير</p>
+        <div class="tablewrap">
+          <table class="cmp">
+            <thead>
+              <tr><th scope="col">المعيار</th><th scope="col">البرمجة التقليدية (قواعد صريحة)</th><th scope="col">تعلم آلي (تدريب نموذج)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">المهام الرئيسة</th>
+                <td data-label="قواعد صريحة">تحليل المشكلة، كتابة الشروط، تحديد الأوزان والعتبة، الاختبار اليدوي، إضافة قواعد جديدة</td>
+                <td data-label="تعلم آلي">جمع البيانات وتسميتها وتنظيفها، تقسيمها، اختيار النموذج، ضبط التدريب، قياس الأداء، إعادة التدريب</td>
+              </tr>
+              <tr>
+                <th scope="row">المدخلات</th>
+                <td data-label="قواعد صريحة">قواعد يكتبها المبرمج من فهمه للمشكلة</td>
+                <td data-label="تعلم آلي">أمثلة معاها الإجابات الصحيحة (تسميات)، والخوارزمية تستخرج منها القاعدة</td>
+              </tr>
+              <tr>
+                <th scope="row">الجهد والتحديث</th>
+                <td data-label="قواعد صريحة">جهد كبير في البداية، وتحديث يدوي كل مرة يتغير أسلوب الرسائل المزعجة</td>
+                <td data-label="تعلم آلي">جهد كبير في تجهيز البيانات والتسمية، والتحديث إعادة تدريب على بيانات جديدة</td>
+              </tr>
+              <tr>
+                <th scope="row">الدقة</th>
+                <td data-label="قواعد صريحة">تتحسن بقدر ما يتوقع المبرمج أساليب جديدة، وبتضعف مع أساليب ما توقعها</td>
+                <td data-label="تعلم آلي">تتحسن بقدر جودة البيانات وتمثيلها للواقع، وبتضعف لما البيانات تقدم أو ما تمثلش الحالات الجديدة</td>
+              </tr>
+              <tr>
+                <th scope="row">قابلية التفسير</th>
+                <td data-label="قواعد صريحة">عالية: كل قرار ليه سبب مكتوب يمكن مراجعته وتعديله</td>
+                <td data-label="تعلم آلي">أقل: القرار ناتج عن أوزان تعلمها النموذج، وتفسيره يحتاج أدوات تحليل إضافية</td>
+              </tr>
+              <tr>
+                <th scope="row">مكان الخطأ ومن يصلحه</th>
+                <td data-label="قواعد صريحة">في القاعدة أو الوزن، ويصلحه المبرمج</td>
+                <td data-label="تعلم آلي">في البيانات أو التسميات أو إعدادات التدريب، ويصلحه المبرمج بجمع بيانات أفضل وإعادة تدريب</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fig-note">الصفوف مبنية على وصف النهجين في المصادر المذكورة أسفل الصفحة: إطار التقييم بالنقاط والاختبارات الإرشادية في SpamAssassin، وخطوات تجهيز البيانات والتدريب والتقييم في توثيق scikit-learn، وأخطار الاعتماد على البيانات في ورقة Sculley وزملائه. تصنيف «أعلى» أو «أقل» في صفوف الجهد والدقة والتفسير هو استنتاج من هذه الأوصاف، وليس رقمًا منشورًا.</p>
+      </div>
+
+      <section class="card prose" data-reveal>
+        <h2>قراءة الجدول في سطرين</h2>
+        <p>النهج التقليدي بيحوّل معرفة المبرمج إلى كود، فالنتيجة مفهومة وسهلة التعديل، لكنها محدودة بحدود توقعاته. النهج الآلي بيحوّل الأمثلة إلى نموذج، فالنتيجة أقدر على التعامل مع أنماط ما حددهاش حد، لكن ثمنها بيانات وتسميات وصعوبة في التفسير.</p>
+        <p>ولهذا الأنظمة الحقيقية بتجمع الاتنين: SpamAssassin بيستخدم قواعد إرشادية بنقاط مع تصفية بايزية وقوائم حظر في نفس الفلتر، يعني قرار المبرمج ونتيجة التدريب بيتكملوا بدل ما يتنافسوا.</p>
+      </section>
+
+      <section class="tie" data-reveal>
+        <p class="label">الربط بالسؤال الرئيس</p>
+        <p>الفرق الجوهري إن المبرمج في النهج الأول بيكتب القاعدة، وفي الثاني بيكتب ظروف التعلم: بيانات وتسميات ومقياس. الاتنين مبرمج، لكن مسؤوليته اتزحزحت من الكود نفسه للجودة اللي بيتعلم منها الكود.</p>
+      </section>
+
+      <section class="card" data-reveal>
+        <p class="label">المصادر</p>
+        <ol class="sources">
+          <li>
+            <a href="https://spamassassin.apache.org/" target="_blank" rel="noopener">Apache SpamAssassin: Welcome</a>
+            <span class="src-note">الموقع الرسمي: يوضح إطار التقييم بالنقاط والاختبارات الإرشادية، ومعه التصفية البايزية وقوائم الحظر، أي أن الأنظمة الحقيقية تخلط النهجين.</span>
+            <span class="src-url">https://spamassassin.apache.org/</span>
+          </li>
+          <li>
+            <a href="https://scikit-learn.org/stable/getting_started.html" target="_blank" rel="noopener">scikit-learn: Getting Started</a>
+            <span class="src-note">توثيق المكتبة: خطوات تجهيز البيانات، تحديد المتغير الهدف، التدريب، اختيار النموذج وتقييمه.</span>
+            <span class="src-url">https://scikit-learn.org/stable/getting_started.html</span>
+          </li>
+          <li>
+            <a href="https://proceedings.neurips.cc/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html" target="_blank" rel="noopener">Sculley et al., Hidden Technical Debt in Machine Learning Systems (NeurIPS 2015)</a>
+            <span class="src-note">بحث محكّم: الاعتماد على البيانات وتغير العالم الخارجي من أخطار أنظمة التعلم الآلي، وتكاليف صيانتها مستمرة.</span>
+            <span class="src-url">https://proceedings.neurips.cc/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html</span>
+          </li>
+        </ol>
+      </section>
     </div>
 
-    <h2>جدول المقارنة</h2>
-    <div class="tablewrap">
-      <table>
-        <thead>
-          <tr><th scope="col">المعيار</th><th scope="col">البرمجة التقليدية (قواعد صريحة)</th><th scope="col">تعلم آلي (تدريب نموذج)</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">المهام الرئيسة</th>
-            <td>تحليل المشكلة، كتابة الشروط، تحديد الأوزان والعتبة، الاختبار اليدوي، إضافة قواعد جديدة</td>
-            <td>جمع البيانات وتسميتها وتنظيفها، تقسيمها، اختيار النموذج، ضبط التدريب، قياس الأداء، إعادة التدريب</td>
-          </tr>
-          <tr>
-            <th scope="row">المدخلات</th>
-            <td>قواعد يكتبها المبرمج من فهمه للمشكلة</td>
-            <td>أمثلة معاها الإجابات الصحيحة (تسميات)، والخوارزمية تستخرج منها القاعدة</td>
-          </tr>
-          <tr>
-            <th scope="row">الجهد والتحديث</th>
-            <td>جهد كبير في البداية، وتحديث يدوي كل مرة يتغير أسلوب الرسائل المزعجة</td>
-            <td>جهد كبير في تجهيز البيانات والتسمية، والتحديث إعادة تدريب على بيانات جديدة</td>
-          </tr>
-          <tr>
-            <th scope="row">الدقة</th>
-            <td>تتحسن بقدر ما يتوقع المبرمج أساليب جديدة، وبتضعف مع أساليب ما توقعها</td>
-            <td>تتحسن بقدر جودة البيانات وتمثيلها للواقع، وبتضعف لما البيانات تقدم أو ما تمثلش الحالات الجديدة</td>
-          </tr>
-          <tr>
-            <th scope="row">قابلية التفسير</th>
-            <td>عالية: كل قرار ليه سبب مكتوب يمكن مراجعته وتعديله</td>
-            <td>أقل: القرار ناتج عن أوزان تعلمها النموذج، وتفسيره يحتاج أدوات تحليل إضافية</td>
-          </tr>
-          <tr>
-            <th scope="row">مكان الخطأ ومن يصلحه</th>
-            <td>في القاعدة أو الوزن، ويصلحه المبرمج</td>
-            <td>في البيانات أو التسميات أو إعدادات التدريب، ويصلحه المبرمج بجمع بيانات أفضل وإعادة تدريب</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small">الصفوف مبنية على وصف النهجين في المصادر المذكورة أسفل الصفحة: إطار التقييم بالنقاط والاختبارات الإرشادية في SpamAssassin، وخطوات تجهيز البيانات والتدريب والتقييم في توثيق scikit-learn، وأخطار الاعتماد على البيانات في ورقة Sculley وزملائه. تصنيف «أعلى» أو «أقل» في صفوف الجهد والدقة والتفسير هو استنتاج من هذه الأوصاف، وليس رقمًا منشورًا.</p>
-
-    <h2>قراءة الجدول في سطرين</h2>
-    <p>النهج التقليدي بيحوّل معرفة المبرمج إلى كود، فالنتيجة مفهومة وسهلة التعديل، لكنها محدودة بحدود توقعاته. النهج الآلي بيحوّل الأمثلة إلى نموذج، فالنتيجة أقدر على التعامل مع أنماط ما حددهاش حد، لكن ثمنها بيانات وتسميات وصعوبة في التفسير.</p>
-    <p>ولهذا الأنظمة الحقيقية بتجمع الاتنين: SpamAssassin بيستخدم قواعد إرشادية بنقاط مع تصفية بايزية وقوائم حظر في نفس الفلتر، يعني قرار المبرمج ونتيجة التدريب بيتكملوا بدل ما يتنافسوا.</p>
-
-    <div class="card link-main">
-      <h3>الربط بالسؤال الرئيس</h3>
-      <p>الفرق الجوهري إن المبرمج في النهج الأول بيكتب القاعدة، وفي الثاني بيكتب ظروف التعلم: بيانات وتسميات ومقياس. الاتنين مبرمج، لكن مسؤوليته اتزحزحت من الكود نفسه للجودة اللي بيتعلم منها الكود.</p>
-    </div>
-
-    <div class="sources">
-      <h2>المصادر</h2>
-      <ol>
-        <li><a href="https://spamassassin.apache.org/">Apache SpamAssassin: Welcome</a><span class="why">الموقع الرسمي: يوضح إطار التقييم بالنقاط والاختبارات الإرشادية، ومعه التصفية البايزية وقوائم الحظر، أي أن الأنظمة الحقيقية تخلط النهجين.</span></li>
-        <li><a href="https://scikit-learn.org/stable/getting_started.html">scikit-learn: Getting Started</a><span class="why">توثيق المكتبة: خطوات تجهيز البيانات، تحديد المتغير الهدف، التدريب، اختيار النموذج وتقييمه.</span></li>
-        <li><a href="https://proceedings.neurips.cc/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html">Sculley et al., Hidden Technical Debt in Machine Learning Systems (NeurIPS 2015)</a><span class="why">بحث محكّم: الاعتماد على البيانات وتغير العالم الخارجي من أخطار أنظمة التعلم الآلي، وتكاليف صيانتها مستمرة.</span></li>
-      </ol>
-    </div>
-
-    <div class="pager">
-      <a href="student-3.html"><small>السابق</small>3. الشبكات العصبية</a>
-      <a class="next" href="student-5.html"><small>التالي</small>5. الذكاء التوليدي</a>
-    </div>
+    <nav class="pager" aria-label="التنقل بين الصفحات">
+      <a href="student-3.html"><small>السابق</small><b>3. الشبكات العصبية</b></a>
+      <a href="student-5.html" class="is-next"><small>التالي</small><b>5. الذكاء التوليدي</b></a>
+    </nav>
   </div>
 </main>
 
-<footer class="site">
-  <div class="wrap">مشروع بحث مادة البرمجة والذكاء الاصطناعي · الصف الثاني بكالوريا · 2026/2027.</div>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span><b>التسلسل الهيكلي لتقنيات الذكاء الاصطناعي</b> · مشروع بحث مادة البرمجة والذكاء الاصطناعي · 2026/2027</span>
+    <span class="foot-links"><a href="index.html">الرئيسية</a><a href="student-3.html">الشبكات العصبية</a><a href="student-5.html">الخلاصة</a></span>
+  </div>
 </footer>
-<script src="group.js"></script>
+
+<script src="group.js" defer></script>
+<script src="app.js" defer></script>
 </body>
 </html>
