@@ -250,7 +250,7 @@ a{color:var(--brand-2)}
   font-family:var(--font-head);
   font-weight:800;
   font-size:clamp(1.75rem,5.8vw,3.85rem);
-  line-height:1.1;
+  line-height:1.2;
   letter-spacing:-.02em;
   color:var(--ink);
   margin:18px 0 0;
