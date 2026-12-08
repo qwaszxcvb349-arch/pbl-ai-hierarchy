@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الطالب 3 — الشبكات العصبية الاصطناعية في التعلم العميق</title>
+<meta name="description" content="الشبكات العصبية في التعلم العميق، وحدود تشبيهها بالدماغ، ودور المبرمج في تصميمها وتدريبها.">
+<meta name="color-scheme" content="dark light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=22">
+<script>(function(){try{var t=localStorage.getItem('pbl-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<script>try{if(sessionStorage.getItem("pbl-intro"))document.documentElement.classList.add("no-intro")}catch(e){}</script>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<div class="progress"><span id="progressBar"></span></div>
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="شاشة البداية">
+  <div class="intro-stage">
+    <svg class="intro-net" viewBox="0 0 320 320" aria-hidden="true">
+      <circle class="n" cx="160" cy="160" r="26"/>
+      <circle class="n ml" cx="160" cy="66" r="13"/>
+      <circle class="n dl" cx="248" cy="196" r="13"/>
+      <circle class="n gen" cx="72" cy="212" r="13"/>
+      <circle class="n" cx="88" cy="96" r="7"/>
+      <circle class="n ml" cx="238" cy="104" r="7"/>
+      <circle class="n dl" cx="252" cy="262" r="6"/>
+      <circle class="n gen" cx="66" cy="286" r="6"/>
+      <circle class="n" cx="160" cy="252" r="6"/>
+      <g class="e">
+        <line x1="160" y1="160" x2="160" y2="66"/><line x1="160" y1="160" x2="248" y2="196"/>
+        <line x1="160" y1="160" x2="72" y2="212"/><line x1="160" y1="160" x2="88" y2="96"/>
+        <line x1="160" y1="160" x2="238" y2="104"/><line x1="160" y1="160" x2="160" y2="252"/>
+        <line x1="160" y1="66" x2="238" y2="104"/><line x1="248" y1="196" x2="252" y2="262"/>
+        <line x1="72" y1="212" x2="66" y2="286"/><line x1="88" y1="96" x2="238" y2="104"/>
+        <line x1="160" y1="252" x2="72" y2="212"/>
+      </g>
+      <circle class="p" r="2.6"><animateMotion dur="3.4s" repeatCount="indefinite" path="M160 160 L160 66"/></circle>
+      <circle class="p" r="2.2"><animateMotion dur="4.1s" repeatCount="indefinite" path="M160 160 L248 196"/></circle>
+      <circle class="p" r="2"><animateMotion dur="3.8s" repeatCount="indefinite" path="M160 160 L72 212"/></circle>
+      <circle class="p" r="2.4"><animateMotion dur="4.6s" repeatCount="indefinite" path="M88 96 L238 104"/></circle>
+      <circle class="p" r="2"><animateMotion dur="3.1s" repeatCount="indefinite" path="M160 252 L72 212"/></circle>
+    </svg>
+    <div class="intro-copy">
+      <p class="intro-kicker">مشروع بحث مدرسي · الصف الثاني بكالوريا</p>
+      <h1 class="intro-title" id="introTitle" data-text="التسلسل الهيكلي لتقنيات الذكاء الاصطناعي"></h1>
+      <p class="intro-sub">مدرسة دندرة الثانوية · مجموعة من خمسة طلاب</p>
+    </div>
+  </div>
+  <div class="intro-actions">
+    <button class="intro-start" type="button" id="introStart">ابدأ</button>
+    <button class="intro-skip" type="button" id="introSkip">تخطي المقدمة</button>
+  </div>
+</div>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html" aria-label="الصفحة الرئيسية">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="18" r="2.4"/>
+          <path d="M10.4 6.9 6.6 15.6M13.6 6.9l3.8 8.7M7.4 18h9.2"/>
+        </svg>
+      </span>
+      <span class="brand-txt"><b>التسلسل الهيكلي</b><small>البرمجة والذكاء الاصطناعي</small></span>
+    </a>
+    <nav class="nav" aria-label="صفحات الموقع">
+      <a href="index.html">الرئيسية</a>
+      <a href="student-1.html">1. القواعد</a>
+      <a href="student-2.html">2. التعلم الآلي</a>
+      <a href="student-3.html" class="is-current">3. الشبكات</a>
+      <a href="student-4.html">4. المقارنة</a>
+      <a href="student-5.html">5. التوليدي</a>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" id="themeBtn" type="button" aria-pressed="true" aria-label="تبديل الوضع الليلي" title="الوضع الليلي / النهاري">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+      </button>
+      <button class="icon-btn no-print" id="printBtn" type="button" aria-label="طباعة أو حفظ PDF" title="طباعة / PDF">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 8V4h10v4M7 17H5.5A1.5 1.5 0 0 1 4 15.5v-6A1.5 1.5 0 0 1 5.5 8h13A1.5 1.5 0 0 1 20 9.5v6a1.5 1.5 0 0 1-1.5 1.5H17"/><rect x="7" y="14" width="10" height="6.5" rx="1"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="slide hero" id="head" data-pp="page">
+  <div class="wrap">
+  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">01 / 07</span></div><div class="page-head">
+  <p class="eyebrow reveal"><span class="badge-num" style="width:26px;height:26px;font-size:11.5px">3</span>الطالب 3 · <span data-name-slot="3">اسم الطالب 3</span></p>
+  <h1 class="reveal" data-d="60">الشبكات العصبية الاصطناعية في التعلم العميق</h1>
+  <p class="lead reveal" data-d="120">التعلم العميق: طبقات تبني تمثيلات للبيانات، والانتشار العكسي هو الذي يعدّل الأوزان.</p>
+  <div class="qbox reveal" data-d="180">
+    <p class="label">السؤال الفرعي</p>
+    <p>اشرح الشبكات العصبية الاصطناعية في التعلم العميق (DL) مبيّنًا حدود تشبيهها بالدماغ البشري، ودور المبرمج في تصميمها وتدريبها، مع إعداد شكل مبسط يوضح طبقات الشبكة.</p>
+  </div>
+</div>
+  </div>
+</section>
+<section class="slide " id="idea" data-pp="cont">
+  <div class="wrap">
+  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">02 / 07</span></div><div class="sec-head reveal">
+  <p class="kicker">الفكرة</p>
+  <h2>ما الشبكة العصبية في التعلم العميق</h2>
+</div>
+<div class="card prose reveal">
+  <p>الشبكة العصبية الاصطناعية مكوّنة من طبقات: طبقة مدخلات تستقبل الأرقام، وطبقات مخفية في النص، وطبقة مخرج تعطي النتيجة. كل وصلة بين وحدة ووحدة ليها وزن رقمي، والوحدة بتحسب دالة على مجموع المدخلات بعد ضربها في الأوزان.</p>
+  <p style="margin:0">التعلم العميق هو استخدام شبكات بعدد كبير من الطبقات، ودي الطريقة اللي بيوصفها مراجعة LeCun وBengio وHinton: نماذج من طبقات معالجة متعددة بتتعلم تمثيلات للبيانات بمستويات مختلفة من التجريد، وخوارزمية الانتشار العكسي (backpropagation) هي التي بتقول للشبكة إزاي تغيّر معاملاتها الداخلية في كل طبقة.</p>
+</div>
+  </div>
+</section>
+<section class="slide alt" id="net" data-pp="cont">
+  <div class="wrap">
+  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">03 / 07</span></div><div class="sec-head reveal">
+  <p class="kicker">الشكل 1</p>
+  <h2>طبقات شبكة تصنّف رسالة بريد</h2>
+</div>
+<div class="netbox reveal">
+  <div class="net-labels"><span>المدخلات</span><span>مخفية 1</span><span>مخفية 2</span><span>المخرج</span></div>
+  <svg viewBox="0 0 520 232" role="img" aria-label="شبكة عصبية: أربع مدخلات، طبقتان مخفيتان، ومخرج واحد"><line class="e" x1="46" y1="42" x2="196" y2="32"/><line class="e" x1="46" y1="42" x2="196" y2="82"/><line class="e" x1="46" y1="42" x2="196" y2="132"/><line class="e" x1="46" y1="42" x2="196" y2="182"/><line class="e" x1="46" y1="92" x2="196" y2="32"/><line class="e" x1="46" y1="92" x2="196" y2="82"/><line class="e" x1="46" y1="92" x2="196" y2="132"/><line class="e" x1="46" y1="92" x2="196" y2="182"/><line class="e" x1="46" y1="142" x2="196" y2="32"/><line class="e" x1="46" y1="142" x2="196" y2="82"/><line class="e" x1="46" y1="142" x2="196" y2="132"/><line class="e" x1="46" y1="142" x2="196" y2="182"/><line class="e" x1="46" y1="192" x2="196" y2="32"/><line class="e" x1="46" y1="192" x2="196" y2="82"/><line class="e" x1="46" y1="192" x2="196" y2="132"/><line class="e" x1="46" y1="192" x2="196" y2="182"/><line class="e" x1="196" y1="32" x2="340" y2="32"/><line class="e" x1="196" y1="32" x2="340" y2="82"/><line class="e" x1="196" y1="32" x2="340" y2="132"/><line class="e" x1="196" y1="32" x2="340" y2="182"/><line class="e" x1="196" y1="82" x2="340" y2="32"/><line class="e" x1="196" y1="82" x2="340" y2="82"/><line class="e" x1="196" y1="82" x2="340" y2="132"/><line class="e" x1="196" y1="82" x2="340" y2="182"/><line class="e" x1="196" y1="132" x2="340" y2="32"/><line class="e" x1="196" y1="132" x2="340" y2="82"/><line class="e" x1="196" y1="132" x2="340" y2="132"/><line class="e" x1="196" y1="132" x2="340" y2="182"/><line class="e" x1="196" y1="182" x2="340" y2="32"/><line class="e" x1="196" y1="182" x2="340" y2="82"/><line class="e" x1="196" y1="182" x2="340" y2="132"/><line class="e" x1="196" y1="182" x2="340" y2="182"/><line class="e" x1="340" y1="32" x2="478" y2="112"/><line class="e" x1="340" y1="82" x2="478" y2="112"/><line class="e" x1="340" y1="132" x2="478" y2="112"/><line class="e" x1="340" y1="182" x2="478" y2="112"/><circle class="dn" cx="46" cy="42" r="9"/><circle class="dn" cx="46" cy="92" r="9"/><circle class="dn" cx="46" cy="142" r="9"/><circle class="dn" cx="46" cy="192" r="9"/><circle class="dn h1" cx="196" cy="32" r="9"/><circle class="dn h1" cx="196" cy="82" r="9"/><circle class="dn h1" cx="196" cy="132" r="9"/><circle class="dn h1" cx="196" cy="182" r="9"/><circle class="dn h2" cx="340" cy="32" r="9"/><circle class="dn h2" cx="340" cy="82" r="9"/><circle class="dn h2" cx="340" cy="132" r="9"/><circle class="dn h2" cx="340" cy="182" r="9"/><circle class="dn o" cx="478" cy="112" r="11"/><text x="478" y="146" text-anchor="middle" style="font-family:var(--font-d);font-size:12px;fill:var(--mint)">0.92</text><text x="46" y="222" text-anchor="middle" style="font-family:var(--font-b);font-size:11px;fill:var(--muted)">4 خصائص</text></svg>
+</div>
+<p class="net-legend reveal"><b>المدخلات:</b> عدد الروابط · طول الموضوع · كلمات مشبوهة · وجود رابط واحد. <b>كل خط</b> بين وحدتين له وزن، والأوزان هي التي تتعدل أثناء التدريب. <b>المخرج 0.92</b> هو احتمال أن الرسالة مزعجة.</p>
+<p class="fig-note reveal">شكل مبسط: أربع خصائص تدخل، طبقتان مخفيتان تستخرجان تمثيلات، ومخرج واحد يعطي احتمال أن الرسالة مزعجة.</p>
+  </div>
+</section>
+<section class="slide " id="limits" data-pp="page">
+  <div class="wrap">
+  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">04 / 07</span></div><div class="sec-head reveal">
+  <p class="kicker">حدود التشبيه</p>
+  <h2>هل تشبه الدماغ البشري؟</h2>
+  <p>الاسم «شبكة عصبية» جاي من التشابه الشكلي مع الخلايا العصبية، والتشبيه مفيد في أول الشرح، لكنه بيضلل لو أخدناه حرفيًا.</p>
+</div>
+<ul class="rows">
+  <li class="row reveal"><span class="badge-num">1</span><h3>الوحدة دالة رياضية</h3><p>بتاخد أرقام وتطلع رقم، مفيش خلية ولا غشاء ولا كيمياء ولا إشارات كهربائية.</p></li>
+  <li class="row reveal"><span class="badge-num p">2</span><h3>التعلم تعديل أرقام</h3><p>الانتشار العكسي بيغيّر معاملات الشبكة لتحسين النتيجة، مش نمو أو وصلات عصبية حقيقية.</p></li>
+  <li class="row reveal"><span class="badge-num a">3</span><h3>لا فهم للمعنى</h3><p>الشبكة بتشتغل على خصائص حوّلناها لأرقام، وما تعرفش إن الكلمة معناها كذا إلا من الأنماط اللي شافتها في البيانات.</p></li>
+  <li class="row reveal"><span class="badge-num m">4</span><h3>الدماغ بيتعلم من تجربة مستمرة</h3><p>الشبكة بتتعلم من مجموعة بيانات محددة، وأداؤها خارج هذه المجموعة بيتوقف على قد إيه البيانات ممثلة للواقع.</p></li>
+  <li class="row reveal"><span class="badge-num k">5</span><h3>الخطر العملي</h3><p>لو قدّمنا الشبكة للمستخدم على إنها «بتفكر زي الدماغ»، بنخبّي حدودها، والمستخدم يثق في مخرجها أكتر من اللازم.</p></li>
+</ul>
+<p class="fig-note reveal">يعني التشبيه أداة تعليمية، والتوصيف الدقيق هو اللي في مراجعة Nature: نماذج من طبقات متعددة، ومعاملات داخلية بتتعدل بخوارزمية، وتمثيلات بتتكون من مستوى للي بعده.</p>
+  </div>
+</section>
+<section class="slide alt" id="role" data-pp="page">
+  <div class="wrap">
+  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">05 / 07</span></div><div class="sec-head reveal">
+  <p class="kicker">دور المبرمج</p>
+  <h2>التصميم والتدريب</h2>
+</div>
+<ul class="rows">
+  <li class="row reveal"><span class="badge-num">1</span><h3>تجهيز المدخلات</h3><p>تحويل النص إلى خصائص أو أرقام مناسبة للشبكة.</p></li>
+  <li class="row reveal"><span class="badge-num p">2</span><h3>اختيار البنية</h3><p>عدد الطبقات وحجم كل طبقة ونوع الوحدات.</p></li>
+  <li class="row reveal"><span class="badge-num a">3</span><h3>ضبط التدريب ومتابعة النتائج</h3><p>والتأكد إن النموذج بيتعلم نمطًا عامًا مش حافظًا لأمثلة التدريب.</p></li>
+  <li class="row reveal"><span class="badge-num m">4</span><h3>التقييم</h3><p>قياس الأداء على بيانات ما اتدربش عليها، وفصل أنواع الأخطاء.</p></li>
+  <li class="row reveal"><span class="badge-num k">5</span><h3>النشر والمتابعة</h3><p>وإعادة التدريب عند تغيّر البيانات.</p></li>
+</ul>
+<p class="fig-note reveal">الخوارزمية هي التي تعدّل الأوزان، لكن المبرمج هو الذي يحدد المشكلة والبيانات والبنية والمقياس، وبدون قراراته دي مفيش نموذج أصلًا.</p>
+  </div>
+</section>
+<section class="slide " id="tie" data-pp="cont">
+  <div class="wrap">
+  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">06 / 07</span></div><div class="tie reveal">
+  <p class="label">الربط بالسؤال الرئيس</p>
+  <p>الشبكة هنا بتستخرج القواعد من الأمثلة بنفسها، فدور المبرمج بقى تصميمًا وإشرافًا على التدريب مش كتابة شروط. الفرق عن النهج التقليدي إن القاعدة بقت داخل أرقام، ومعناها إن تفسير القرار بقى أصعب، ومراقبة الأداء بقت شغل مستمر.</p>
+</div>
+  </div>
+</section>
+<section class="slide " id="sources" data-pp="page">
+  <div class="wrap">
+  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">07 / 07</span></div><div class="sec-head reveal">
+  <p class="kicker">المصادر</p>
+  <h2>مصادر هذه الصفحة</h2>
+  <p>كل ما ورد في الصفحة يمكن تتبعه إلى واحدة من هذه المصادر، وكل رابط مفتوح للمراجعة.</p>
+</div>
+<ol class="sources reveal">
+  <li class="src"><span class="n">1</span><span>
+    <span class="t">LeCun, Bengio &amp; Hinton — Deep learning, Nature (2015)</span>
+    <span class="note">مراجعة محكّمة: نماذج من طبقات معالجة متعددة تتعلم تمثيلات بمستويات تجريد مختلفة، والانتشار العكسي يعدّل معاملات كل طبقة.</span>
+    <span class="u">https://www.nature.com/articles/nature14539</span>
+  </span></li>
+  <li class="src"><span class="n">2</span><span>
+    <span class="t">scikit-learn — Getting Started</span>
+    <span class="note">التعلم بإشراف يحتاج تحديد المتغير الهدف y لكل عينة، وبدون إشراف لا يحتاجه، مع خطوات تجهيز البيانات والتدريب والتقييم.</span>
+    <span class="u">https://scikit-learn.org/stable/getting_started.html</span>
+  </span></li>
+  <li class="src"><span class="n">3</span><span>
+    <span class="t">IBM — What Is Deep Learning?</span>
+    <span class="note">تعريف التعلم العميق كشبكات عصبية متعددة الطبقات، وأمثلة على استخداماته في التصنيف والتوليد.</span>
+    <span class="u">https://www.ibm.com/think/topics/deep-learning</span><span class="where">يستخدم في: وصف بنية الشبكة وطبقاتها</span>
+  </span></li>
+</ol>
+<div class="pager"><a class="prev" href="student-2.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>2. التعلم الآلي</a><a class="next" href="student-4.html">4. المقارنة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></a></div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <span>التسلسل الهيكلي لتقنيات الذكاء الاصطناعي · مشروع بحث مادة البرمجة والذكاء الاصطناعي · <span data-group="year">2026 / 2027</span></span>
+    <span class="foot-links">
+      <a href="index.html">الرئيسية</a>
+      <a href="student-4.html">المقارنة</a>
+      <a href="student-5.html">الخلاصة</a>
+    </span>
+  </div>
+</footer>
+<script src="group.js?v=22"></script>
+<script src="app.js?v=22"></script>
+</body>
+</html>
