@@ -246,6 +246,8 @@ main{display:block}
 .flow-node h4{font-size:.98rem;margin:0}
 .flow-node ul{margin:0;padding-inline-start:1.1em;font-size:13.5px;color:var(--muted)}
 .flow-node .k{font-size:12px;color:var(--muted);font-family:var(--font-d);letter-spacing:.5px}
+.flow-node p{margin-top:auto}
+.flow-node h4{line-height:1.5}
 .flow-arrow{display:grid;place-items:center;width:64px;color:var(--line);position:relative}
 .flow-arrow svg{width:64px;height:18px;overflow:visible}
 .flow-arrow .ln{stroke:var(--cyan);stroke-width:2;fill:none;stroke-dasharray:var(--len,64);stroke-dashoffset:var(--len,64);transition:stroke-dashoffset 1s var(--ease) .15s}
