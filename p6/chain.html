@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3. سلسلة الثقة — مشروع 6 · الطالب 3</title>
+<meta name="description" content="من شهادة الجذر إلى شهادة الموقع: كيف يتحقق المتصفح من السلسلة خطوة بخطوة.">
+<meta name="color-scheme" content="dark light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="p6.css?v=23">
+<script>(function(){try{var t=localStorage.getItem('pbl-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<div class="progress"><span id="progressBar"></span></div>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html" aria-label="الصفحة الرئيسية">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <path d="M12 3.2 19.5 6v6.1c0 4.3-3.1 7.4-7.5 8.7-4.4-1.3-7.5-4.4-7.5-8.7V6L12 3.2Z"/>
+          <path d="M9.2 12.1l2 2 3.6-3.9"/>
+        </svg>
+      </span>
+      <span class="brand-txt"><b>مشروع 6 · التشفير والمصادقة</b><small>الشهادات الرقمية وسلطات التصديق</small></span>
+    </a>
+    <nav class="nav" aria-label="صفحات الموقع">
+      <a href="index.html">الرئيسية</a>
+      <a href="identity.html">1. الهوية</a>
+      <a href="certificate.html">2. الشهادة</a>
+      <a href="chain.html" class="is-current">3. السلسلة</a>
+      <a href="signature.html">4. التوقيع</a>
+      <a href="padlock.html">5. القفل</a>
+      <a href="sources.html">المصادر</a>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" id="themeBtn" type="button" aria-pressed="true" aria-label="تبديل الوضع الليلي" title="الوضع الليلي / النهاري">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+      </button>
+      <button class="icon-btn no-print" id="printBtn" type="button" aria-label="طباعة أو حفظ PDF" title="طباعة / PDF">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 8V4h10v4M7 17H5.5A1.5 1.5 0 0 1 4 15.5v-6A1.5 1.5 0 0 1 5.5 8h13A1.5 1.5 0 0 1 20 9.5v6a1.5 1.5 0 0 1-1.5 1.5H17"/><rect x="7" y="14" width="10" height="6.5" rx="1"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="slide band" id="head" data-pp="page">
+  <div class="wrap">
+    <div class="s-head"><span class="s-tag">الصفحة الثالثة</span><span class="s-num">04 / 07</span></div>
+    <div class="chapter-head">
+      <span class="chapter-num" aria-hidden="true">03</span>
+      <div>
+        <p class="eyebrow reveal"><span class="dot"></span>من الجذر إلى الموقع</p>
+        <h1 class="reveal" data-d="60">سلسلة الثقة، وكيف يتحقق المتصفح</h1>
+        <p class="lead reveal" data-d="120">المتصفح ما بيثقش في شهادة الموقع على طول. بيمشي من الشهادة دي لفوق، لحد شهادة جذر موجودة عنده من الأصل، وكل خطوة لازم تثبت إن اللي فوقها وقّع اللي تحتها. لو خطوة واحدة فشلت، السلسلة كلها بتقع.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="chainsec" data-pp="cont">
+  <div class="wrap">
+    <div class="s-head"><span class="s-tag">الشكل 2</span><span class="s-num">04 / 07</span></div>
+    <div class="sec-head reveal">
+      <p class="kicker">تفاعلي</p>
+      <h2>اضغط على أي مستوى في السلسلة</h2>
+      <p>الترتيب من فوق لتحت: نقطة الثقة، ثم من وقّع، ثم الموقع اللي بتفتحه. اللوحة اللي جنب السلسلة بتشرح كل مستوى بالتفصيل.</p>
+    </div>
+    <div class="chain-wrap">
+      <ol class="chain" id="chain">
+        <li class="ch-node is-active" data-key="root" tabindex="0" role="button" aria-pressed="true"
+            data-k="ROOT CA"
+            data-title="شهادة سلطة الجذر"
+            data-body="شهادة موقّعة بمفتاحها الخاص، وموجودة أصلًا عند المتصفح أو نظام التشغيل. هي نقطة الثقة الوحيدة في القصة كلها، والثقة فيها مبنية على إنها جاية مع النظام مش على اتصال بالإنترنت."
+            data-list="المتصفح بيبدأ منها لأنه بيثق فيها مسبقًا|السلطات الكبرى بتخضع لبرامج جذور بتراجع شروطها|لو انتهت صلاحيتها أو اتلغت، كل ما تحتها بيسقط">
+          <span class="ch-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3.2 19.5 6v6.1c0 4.3-3.1 7.4-7.5 8.7-4.4-1.3-7.5-4.4-7.5-8.7V6L12 3.2Z"/><path d="M9.2 12.1l2 2 3.6-3.9"/></svg></span>
+          <div><h3>شهادة الجذر</h3><p>موجودة في مخزن المتصفح، وهي اللي كل الثقة بتبدأ منها.</p></div>
+          <span class="ch-tag">ثقة مسبقة</span>
+        </li>
+        <li class="ch-link" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg><span>توقّع بمفتاح الجذر الخاص ←</span></li>
+        <li class="ch-node" data-key="inter" tabindex="0" role="button" aria-pressed="false"
+            data-k="INTERMEDIATE CA"
+            data-title="الشهادة الوسيطة"
+            data-body="شهادة سلطة تصديق موقّعة من الجذر. وجودها بيخلّي مفتاح الجذر بعيد عن الاستخدام اليومي: لو الوسيط اتحرق، الجذر لسه سليم وبيصدر وسيط جديد."
+            data-list="بتوقّع شهادات المواقع نيابة عن الجذر|السيرفر بيبعتها مع شهادته عشان المتصفح يكمّل السلسلة|نفس التحقق بيتطبّق عليها: توقيع، صلاحية، استخدام">
+          <span class="ch-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>
+          <div><h3>الشهادة الوسيطة</h3><p>سلطة تصديق موقّعة من الجذر، وبتوقّع شهادات المواقع.</p></div>
+          <span class="ch-tag">حلقة في المنتصف</span>
+        </li>
+        <li class="ch-link" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg><span>توقّع بمفتاح الوسيط الخاص ←</span></li>
+        <li class="ch-node" data-key="site" tabindex="0" role="button" aria-pressed="false"
+            data-k="LEAF / END ENTITY"
+            data-title="شهادة الموقع"
+            data-body="آخر حلقة: النطاق اللي بتروحله، والمفتاح العام بتاعه، ونافذة صلاحيته، وقائمة الأسماء اللي بيغطّيها. المتصفح بيقارن النطاق المكتوب في شريط العنوان بالأسماء دي."
+            data-list="مكتوب فيها النطاق في subjectAltName|صلاحيتها قصيرة: أقصى حد مسموح 200 يوم من مارس 2026|بتتبعت مع الوسيط في كل اتصال جديد">
+          <span class="ch-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg></span>
+          <div><h3>شهادة الموقع</h3><p>النطاق والمفتاح العام، موقّعة من الوسيط.</p></div>
+          <span class="ch-tag">اللي بتشوفه</span>
+        </li>
+        <li class="ch-link" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg><span>كل الشروط نجحت ←</span></li>
+        <li class="ch-node" data-key="browser" tabindex="0" role="button" aria-pressed="false"
+            data-k="SESSION"
+            data-title="قناة مشفّرة مفتوحة"
+            data-body="بعد ما السلسلة والاسم والتواريخ ينجحوا، المتصفح بيشتق مفاتيح الجلسة، وبتبدأ البيانات تمشي مشفّرة. لحد هنا وكل حاجة اتحققت: الشهادة كانت سليمة والاتصال محمي."
+            data-list="التشفير بيبدأ بعد التحقق، مش قبله|لو السلسلة فشلت، المتصفح بيحذّرك قبل ما تكمّل|علامة التأمين في الشريط بتعبّر عن الحالة دي تحديدًا">
+          <span class="ch-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h5l2-5 3 10 2-5h4"/></svg></span>
+          <div><h3>قناة مشفّرة</h3><p>نتيجة التحقق: اتصال محمي بجلسة جديدة.</p></div>
+          <span class="ch-tag">النتيجة</span>
+        </li>
+      </ol>
+      <div class="chain-detail" id="chainDetail" aria-live="polite">
+        <p class="k">ROOT CA</p>
+        <h3>شهادة سلطة الجذر</h3>
+        <p>شهادة موقّعة بمفتاحها الخاص، وموجودة أصلًا عند المتصفح أو نظام التشغيل.</p>
+      </div>
+    </div>
+    <p class="fig-note reveal">السلسلة مش زينة: كل شهادة في السلسلة بتوقّع اللي تحتها. عشان كده التزوير محتاج مفتاح خاص لسلطة حقيقية، ومش مجرد نسخ شكل الشهادة.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="checks" data-pp="page">
+  <div class="wrap">
+    <div class="s-head"><span class="s-tag">خمس خطوات</span><span class="s-num">04 / 07</span></div>
+    <div class="sec-head reveal">
+      <p class="kicker">اللي بيتحقق منه فعلاً</p>
+      <h2>خمس خطوات بين الضغط على اللينك وفتح الصفحة</h2>
+      <p>كل خطوة من دول ليها شرط واضح، وأي فشل في واحدة معناه تحذير. المتصفح مش بيسأل السيرفر «إنت مين؟»؛ هو بيتحقق من الملفات بنفسه.</p>
+    </div>
+    <ol class="steps">
+      <li class="step reveal"><span class="b">1</span><span class="t">جمع السلسلة</span><span class="d">السيرفر بيبعت شهادته ومعاها الوسيطة.</span></li>
+      <li class="step reveal" data-d="60"><span class="b">2</span><span class="t">الوصول لجذر موثوق</span><span class="d">آخر شهادة في السلسلة لازم تكون موجودة في مخزن المتصفح.</span></li>
+      <li class="step reveal" data-d="120"><span class="b">3</span><span class="t">فحص كل توقيع</span><span class="d">توقيع كل شهادة بيتحقق منه بالمفتاح العام للشهادة اللي فوقها.</span></li>
+      <li class="step reveal" data-d="180"><span class="b">4</span><span class="t">التواريخ والاستخدام</span><span class="d">الوقت الحالي جوه نافذة الصلاحية، والشهادة مسموح لها تعمل كده.</span></li>
+      <li class="step reveal" data-d="240"><span class="b">5</span><span class="t">مطابقة الاسم</span><span class="d">النطاق المكتوب موجود في قائمة الأسماء، والشهادة مش ملغاة.</span></li>
+    </ol>
+    <p class="note reveal">خوارزمية التحقق نفسها موصوفة بالتفصيل في القسم السادس من RFC 5280، وفيها شروط إضافية زي حدود المسار وسياسات الشهادات. اللي فوق ده الخلاصة اللي بتهم الطالب.</p>
+  </div>
+</section>
+
+<section class="slide" id="fail" data-pp="page">
+  <div class="wrap">
+    <div class="s-head"><span class="s-tag">لما تفشل</span><span class="s-num">04 / 07</span></div>
+    <div class="sec-head reveal">
+      <p class="kicker">الفشل جزء من التصميم</p>
+      <h2>ثلاث حالات بيوقف فيها المتصفح</h2>
+      <p>المتصفح ما بيكمّلش «عشان خاطر المستخدم». التحذير مقصود، ولو كمّلت بعد التحذير بتتحمّل المخاطرة بنفسك.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card reveal"><h3 style="margin-top:0">شهادة منتهية</h3><p>الوقت الحالي خارج نافذة الصلاحية. الشهادات قصيرة العمر بتقلّل المدة اللي ممكن فيها شهادة مسروقة تفضل نافعة.</p><span class="tag no">بيتحذّر</span></div>
+      <div class="card reveal" data-d="60"><h3 style="margin-top:0">اسم غير مطابق</h3><p>الشهادة سليمة لكن مش بتغطّي النطاق اللي بتحاول تفتحه. ده أشهر شكل لتزوير موقع بنك أو متجر.</p><span class="tag no">بيتحذّر</span></div>
+      <div class="card reveal" data-d="120"><h3 style="margin-top:0">سلسلة غير موثوقة</h3><p>الشهادة موقّعة من جهة مش موجودة في مخزن المتصفح، زي شهادة موقّعة ذاتيًا أو جذر مش معروف.</p><span class="tag no">بيتحذّر</span></div>
+    </div>
+    <div class="pull reveal" style="margin-top:18px">
+      <p>متصفح فايرفوكس بيعرض درع فيه علامة صح لما الاتصال آمن، ودرع عليه شرطة حمراء لما الموقع بيستخدم بروتوكول غير آمن أو شهادة غير موثوقة، وبيقول للمستخدم صراحة ما يبعتش بيانات حساسة في الحالة دي.</p>
+      <cite>صفحة مساعدة Mozilla: كيف أعرف أن اتصالي بموقع آمن؟ · <a href="https://support.mozilla.org/en-US/kb/how-do-i-tell-if-my-connection-is-secure">support.mozilla.org</a></cite>
+    </div>
+    <div class="pager">
+      <a class="prev" href="certificate.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>2. الشهادة</a>
+      <a class="next" href="signature.html">4. التوقيع الرقمي<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <span>الشهادات الرقمية وسلطات التصديق · مشروع 6 · مادة البرمجة والذكاء الاصطناعي · <span data-group="year">2026 / 2027</span></span>
+    <span class="foot-links">
+      <a href="identity.html">الهوية</a>
+      <a href="chain.html">السلسلة</a>
+      <a href="padlock.html">القفل</a>
+      <a href="sources.html">المصادر</a>
+    </span>
+  </div>
+</footer>
+<script src="group.js?v=23"></script>
+<script src="app.js?v=23"></script>
+<script src="p6.js?v=23"></script>
+</body>
+</html>

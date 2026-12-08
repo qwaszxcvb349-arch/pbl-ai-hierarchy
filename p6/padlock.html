@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5. علامة القفل — مشروع 6 · الطالب 3</title>
+<meta name="description" content="ماذا تثبت علامة القفل وماذا لا تثبت، وأدلة من مطوّري المتصفحات.">
+<meta name="color-scheme" content="dark light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="p6.css?v=23">
+<script>(function(){try{var t=localStorage.getItem('pbl-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<div class="progress"><span id="progressBar"></span></div>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html" aria-label="الصفحة الرئيسية">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <path d="M12 3.2 19.5 6v6.1c0 4.3-3.1 7.4-7.5 8.7-4.4-1.3-7.5-4.4-7.5-8.7V6L12 3.2Z"/>
+          <path d="M9.2 12.1l2 2 3.6-3.9"/>
+        </svg>
+      </span>
+      <span class="brand-txt"><b>مشروع 6 · التشفير والمصادقة</b><small>الشهادات الرقمية وسلطات التصديق</small></span>
+    </a>
+    <nav class="nav" aria-label="صفحات الموقع">
+      <a href="index.html">الرئيسية</a>
+      <a href="identity.html">1. الهوية</a>
+      <a href="certificate.html">2. الشهادة</a>
+      <a href="chain.html">3. السلسلة</a>
+      <a href="signature.html">4. التوقيع</a>
+      <a href="padlock.html" class="is-current">5. القفل</a>
+      <a href="sources.html">المصادر</a>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" id="themeBtn" type="button" aria-pressed="true" aria-label="تبديل الوضع الليلي" title="الوضع الليلي / النهاري">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+      </button>
+      <button class="icon-btn no-print" id="printBtn" type="button" aria-label="طباعة أو حفظ PDF" title="طباعة / PDF">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 8V4h10v4M7 17H5.5A1.5 1.5 0 0 1 4 15.5v-6A1.5 1.5 0 0 1 5.5 8h13A1.5 1.5 0 0 1 20 9.5v6a1.5 1.5 0 0 1-1.5 1.5H17"/><rect x="7" y="14" width="10" height="6.5" rx="1"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="slide band" id="head" data-pp="page">
+  <div class="wrap">
+    <div class="s-head"><span class="s-tag">الصفحة الخامسة</span><span class="s-num">06 / 07</span></div>
+    <div class="chapter-head">
+      <span class="chapter-num" aria-hidden="true">05</span>
+      <div>
+        <p class="eyebrow reveal"><span class="dot"></span>الجزء اللي بيلخبط الكل</p>
+        <h1 class="reveal" data-d="60">علامة القفل: ماذا تثبت، وماذا لا تثبت</h1>
+        <p class="lead reveal" data-d="120">القفل بيقول حاجة واحدة واضحة: الاتصال ده محمي وشهادته سليمة. ومش بيقول حاجة عن نية الموقع. الخلط بين الاتنين هو بالظبط اللي بيعرّض بيانات الطلاب للخطر.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="bar" data-pp="cont">
+  <div class="wrap">
+    <div class="s-head"><span class="s-tag">الشكل 4</span><span class="s-num">06 / 07</span></div>
+    <div class="sec-head reveal">
+      <p class="kicker">ثلاث حالات لشريط العنوان</p>
+      <h2>بدّل بين الحالات وشوف الفرق</h2>
+      <p>الرسم ده توضيحي مش نسخة من متصفح معيّن، لكنه بيعكس الحالات اللي بتفرّق فعلاً بين اتصال محمي واتصال مكشوف.</p>
+    </div>
+    <div class="bar-demo reveal">
+      <ul class="bar-tabs">
+        <li><button class="bar-tab is-on" type="button" data-state="secure">HTTPS صحيح</button></li>
+        <li><button class="bar-tab" type="button" data-state="warn">شهادة غير صالحة</button></li>
+        <li><button class="bar-tab" type="button" data-state="bad">HTTP بدون تشفير</button></li>
+      </ul>
+      <div class="bar is-secure" id="barDemo" aria-live="polite"></div>
+      <p class="bar-note" id="barNote"></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt" id="table" data-pp="page">
+  <div class="wrap">
+    <div class="s-head"><span class="s-tag">الجدول</span><span class="s-num">06 / 07</span></div>
+    <div class="sec-head reveal">
+      <p class="kicker">الفصل الدقيق</p>
+      <h2>اللي بتثبته واللي مش بتثبته</h2>
+      <p>العمود الشمال هو اللي القفل بيتكلم عنه فعلاً. العمود اليمين هو اللي الناس بتفتكره وهو مش منه.</p>
+    </div>
+    <div class="cmp-wrap reveal">
+      <table class="cmp">
+        <thead><tr><th>السؤال</th><th data-c="a">القفل بيثبتها</th><th data-c="b">القفل مش بيثبتها</th></tr></thead>
+        <tbody>
+          <tr><th>الاتصال</th><td data-label="القفل بيثبتها">القناة بين المتصفح والسيرفر مشفّرة، ومحدش في نص الشبكة بيقراها أو يعدّلها.</td><td data-label="القفل مش بيثبتها">إن الموقع نفسه أمين، أو إن اللي وراه مش محتال.</td></tr>
+          <tr><th>الهوية</th><td data-label="القفل بيثبتها">إن اللي بيكلمك بيتحكم في النطاق المكتوب، لأن سلطة موثوقة شهدت بده.</td><td data-label="القفل مش بيثبتها">إن صاحب الموقع شركة معروفة؛ شهادات التحقق من النطاق مش بتفحص كيان قانوني.</td></tr>
+          <tr><th>المحتوى</th><td data-label="القفل بيثبتها">إن المحتوى اللي وصلك ما اتغيّرش في الطريق.</td><td data-label="القفل مش بيثبتها">إن المحتوى صحيح أو قانوني أو مناسب.</td></tr>
+          <tr><th>بياناتك</th><td data-label="القفل بيثبتها">إن بياناتك بتوصل للطرف اللي معاه المفتاح الخاص بالنطاق.</td><td data-label="القفل مش بيثبتها">إن الطرف ده هيتعامل معاها بشكل مسؤول بعد ما توصل.</td></tr>
+          <tr><th>الرابط</th><td data-label="القفل بيثبتها">إن الرابط بيستخدم HTTPS بشهادة سليمة.</td><td data-label="القفل مش بيثبتها">إن الرابط مش محاولة تصيّد؛ المحتالين بيستخدموا شهادات سليمة برضه.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note reveal">لاحظ إن كل صف في العمود الشمال بيتكلم عن الاتصال أو الشهادة، وكل صف في العمود اليمين بيتكلم عن الموقع صاحبه. القفل أداة عن الاتصال، والثقة في الموقع سؤال تاني خالص.</p>
+  </div>
+</section>
+
+<section class="slide" id="evidence" data-pp="page">
+  <div class="wrap">
+    <div class="s-head"><span class="s-tag">أدلة</span><span class="s-num">06 / 07</span></div>
+    <div class="sec-head reveal">
+      <p class="kicker">المتصفحات نفسها بتقول ده</p>
+      <h2>مطوّرو المتصفحات ما بيعتبروش القفل علامة أمانة</h2>
+      <p>ده مش رأي شخصي في المشروع؛ ده مكتوب في مدوّنة فريق الأمان في Chrome وفي صفحة مساعدة Mozilla.</p>
+    </div>
+    <blockquote class="pull reveal">
+      <p>«إحنا عارفين إن أيقونة القفل مش بتدل على إن الموقع موثوق… تقريبًا كل مواقع التصيّد بتستخدم HTTPS، وبالتالي بتعرض أيقونة القفل كمان. وسوء الفهم ده منتشر لدرجة إن جهات كتير، منها مكتب التحقيقات الفيدرالي، بتنشر إرشادات صريحة إن القفل مش مؤشر على أمان الموقع.»</p>
+      <cite>Chromium Blog — An Update on the Lock Icon، مايو 2023 · ترجمة عن النص الإنجليزي · <a href="https://blog.chromium.org/2023/05/an-update-on-lock-icon.html">blog.chromium.org</a></cite>
+    </blockquote>
+    <div class="stat-grid" style="margin-top:18px">
+      <div class="stat reveal"><bdata-count="11" data-suffix="%">11%</b><span>نسبة من فهموا المعنى الدقيق لأيقونة القفل في بحث Chrome سنة 2021.</span></div>
+      <div class="stat reveal" data-d="60"><bdata-count="117">117</b><span>إصدار Chrome اللي استبدل القفل بأيقونة إعدادات، في سبتمبر 2023.</span></div>
+      <div class="stat reveal" data-d="120"><b>درع</b><span>أيقونة فايرفوكس الحالية: علامة صح للاتصال الآمن، وشرطة حمراء لغير الآمن.</span></div>
+    </div>
+    <p class="note reveal">النتيجة العملية: المتصفحات بتحاول تفصل بين «الاتصال آمن» و«الموقع موثوق»، لأن المستخدمين بيدمجوا الاتنين. الفصل ده هو جوهر إجابة السؤال الفرعي.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="checklist" data-pp="page">
+  <div class="wrap">
+    <div class="s-head"><span class="s-tag">تطبيق عملي</span><span class="s-num">06 / 07</span></div>
+    <div class="sec-head reveal">
+      <p class="kicker">خمس قواعد قبل ما تكتب بياناتك</p>
+      <h2>إزاي تستخدم المؤشر صح</h2>
+      <p>القواعد دي بتحوّل اللي فات لسلوك يومي، من غير ما تحتاج تفهم الرياضيات اللي ورا الشهادة.</p>
+    </div>
+    <ul class="check">
+      <li class="reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>اقرأ النطاق قبل ما تقرأ القفل</b><span>القفل بيتكلم عن الاتصال؛ النطاق هو اللي بيقولك مين الموقع. حرف واحد غلط في النطاق بيفرق.</span></div></li>
+      <li class="reveal" data-d="60"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>تحذير الشهادة معناه وقوف</b><span>شهادة منتهية أو اسم غير مطابق مش مشكلة تقنية بسيطة؛ دي إشارة إن الاتصال مش اللي المفروض يكون.</span></div></li>
+      <li class="reveal" data-d="120"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>القفل مش بديل عن الحكم على الطلب</b><span>لو الصفحة بتطلب بيانات مش منطقية أو بتستعجلك، القفل مش هيحميك من إنك تدّيها.</span></div></li>
+      <li class="reveal" data-d="180"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>ثلاثة أسئلة قبل أي بيانات</b><span>هل الاتصال مشفّر؟ هل النطاق هو اللي أعرفه؟ هل الموقع محتاج المعلومة دي فعلاً؟</span></div></li>
+      <li class="reveal" data-d="240"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>خطوة زيادة للحساب</b><span>التحقق بخطوتين بيحمي الحساب حتى لو كلمة السر اتسربت، وده خارج نطاق الشهادة تمامًا.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" id="tie" data-pp="page">
+  <div class="wrap">
+    <div class="s-head"><span class="s-tag">الربط</span><span class="s-num">06 / 07</span></div>
+    <div class="tie reveal">
+      <p class="label">الربط بالسؤال الرئيس</p>
+      <p>ثقة الطالب بتتعلّق بالمؤشر المرئي، والمؤشر بيعبّر عن حاجة حقيقية لكنها أضيق من اللي الطالب فاهمه: القفل بيثبت إن القناة محمية، والشهادة بتثبت إن الموقع بيتحكم في النطاق. السؤال «هل أدّي بياناتي للموقع ده؟» محتاج إجابة تالتة، ومصدرها المحتوى والنطاق والطلب نفسه، مش الشريط.</p>
+    </div>
+    <div class="pager">
+      <a class="prev" href="signature.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>4. التوقيع</a>
+      <a class="next" href="sources.html">المصادر<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <span>الشهادات الرقمية وسلطات التصديق · مشروع 6 · مادة البرمجة والذكاء الاصطناعي · <span data-group="year">2026 / 2027</span></span>
+    <span class="foot-links">
+      <a href="identity.html">الهوية</a>
+      <a href="chain.html">السلسلة</a>
+      <a href="padlock.html">القفل</a>
+      <a href="sources.html">المصادر</a>
+    </span>
+  </div>
+</footer>
+<script src="group.js?v=23"></script>
+<script src="app.js?v=23"></script>
+<script src="p6.js?v=23"></script>
+</body>
+</html>
