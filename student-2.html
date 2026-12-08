@@ -1,137 +1,161 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الطالب 2: التعلم الآلي وتدريب نموذج لتصنيف البريد المزعج</title>
-<meta name="description" content="دور المبرمج في تدريب نموذج تعلم آلي بإشراف لتصنيف البريد المزعج: جمع البيانات وتسميتها وتدريبها واختبارها، وأثر جودة البيانات المسمّاة على الدقة.">
+<title>الطالب 2 — تدريب نموذج تعلم آلي لتصنيف البريد المزعج</title>
+<meta name="description" content="دور المبرمج في تدريب نموذج تعلم آلي بإشراف: جمع البيانات وتسميتها وتقسيمها وتدريب النموذج واختباره، وأثر جودة التسميات على الدقة.">
+<meta name="theme-color" content="#1D2060">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>(function(){try{var t=localStorage.getItem('pbl-theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
-<header class="site">
-  <div class="wrap">
-    <div class="brand">مشروع البحث: التسلسل الهيكلي لتقنيات الذكاء الاصطناعي
-      <span>البرمجة والذكاء الاصطناعي · الصف الثاني بكالوريا 2026/2027 · الدرس 1-2</span>
-    </div>
-    <nav class="main" aria-label="صفحات المشروع">
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="5.5" cy="6" r="2.2"></circle><circle cx="5.5" cy="18" r="2.2"></circle><circle cx="18.5" cy="12" r="2.2"></circle>
+          <path d="M7.7 6.9 16.3 11M7.7 17.1 16.3 13"></path>
+        </svg>
+      </span>
+      <span class="brand-txt"><b>التسلسل الهيكلي</b><small>البرمجة والذكاء الاصطناعي</small></span>
+    </a>
+    <nav class="nav" aria-label="صفحات المشروع">
       <a href="index.html">الرئيسية</a>
       <a href="student-1.html">1. القواعد الصريحة</a>
-      <a href="student-2.html" aria-current="page">2. التعلم الآلي</a>
+      <a href="student-2.html" class="is-current" aria-current="page">2. التعلم الآلي</a>
       <a href="student-3.html">3. الشبكات العصبية</a>
       <a href="student-4.html">4. المقارنة</a>
       <a href="student-5.html">5. الذكاء التوليدي</a>
     </nav>
+    <button class="theme-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="تبديل الوضع الليلي">
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"></path></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.2 8.2 0 1 0 10.5 10.5Z"></path></svg>
+    </button>
   </div>
 </header>
 
 <main id="main">
   <div class="wrap">
-    <p><span class="tag">الطالب 2</span><span class="tag role">التعلم الآلي</span><span class="name-slot is-empty" data-name-slot="2"></span></p>
-    <h1>تدريب نموذج تعلم آلي لتصنيف البريد المزعج</h1>
+    <div class="page-head">
+      <p class="eyebrow"><span class="badge-num">2</span> الطالب 2 <span data-name-slot="2"></span></p>
+      <h1>تدريب نموذج تعلم آلي لتصنيف البريد المزعج</h1>
+      <p class="lead">التعلم الآلي: القاعدة تُستخرج من الأمثلة، والمبرمج يجهّز البيانات ويقيس النتائج.</p>
+    </div>
 
-    <div class="card question">
-      <h2>السؤال الفرعي</h2>
+    <aside class="qbox" data-reveal>
+      <p class="label">السؤال الفرعي</p>
       <p>اشرح دور المبرمج في تدريب نموذج تعلم آلي بإشراف لتصنيف رسائل البريد المزعجة (جمع البيانات، تسميتها، التدريب، الاختبار)، ثم وضّح كيف تؤثر جودة البيانات المسمّاة في دقة التصنيف.</p>
+    </aside>
+
+    <div class="stack" style="margin-top:26px">
+      <section class="card prose" data-reveal>
+        <h2>الفرق بين التعلم بإشراف وبدون إشراف</h2>
+        <p>في التعلم بإشراف النموذج بيتعلم من أمثلة معاها الإجابة الصحيحة: كل رسالة معاها تسمية «سبام» أو «ليس سبام». في التعلم بدون إشراف مفيش إجابات صحيحة، والنموذج بيحاول يلاقي مجموعات متشابهة في البيانات بنفسه.</p>
+        <p>في مكتبة scikit-learn، الفرق ظاهر في شكل البيانات نفسها: في التعلم بإشراف بتحدد المتغير الهدف y لكل عينة، وفي التعلم بدون إشراف y مش مطلوب. تصنيف البريد المزعج مشكلة تعلم بإشراف، لأن عندنا تسميات، وعايزين النموذج يتنبأ بتسمية رسالة جديدة.</p>
+      </section>
+
+      <div class="card" data-reveal>
+        <p class="label">جدول 1 · مقارنة سريعة بين الأسلوبين</p>
+        <div class="tablewrap">
+          <table class="cmp">
+            <thead>
+              <tr><th scope="col">الوجه</th><th scope="col">تعلم بإشراف</th><th scope="col">تعلم بدون إشراف</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">البيانات</th>
+                <td data-label="تعلم بإشراف">أمثلة + الإجابة الصحيحة (تسمية)</td>
+                <td data-label="تعلم بدون إشراف">أمثلة بدون تسمية</td>
+              </tr>
+              <tr>
+                <th scope="row">الهدف</th>
+                <td data-label="تعلم بإشراف">التنبؤ بتسمية أو قيمة</td>
+                <td data-label="تعلم بدون إشراف">اكتشاف مجموعات أو أنماط</td>
+              </tr>
+              <tr>
+                <th scope="row">مثال على البريد</th>
+                <td data-label="تعلم بإشراف">تصنيف الرسالة سبام أو ليست سبام</td>
+                <td data-label="تعلم بدون إشراف">تجميع الرسائل المتشابهة بدون أسماء</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <section class="card prose" data-reveal>
+        <h2>دور المبرمج: من البيانات للنموذج</h2>
+        <p>المبرمج في هذا النهج ما بيكتبش شرط لكل كلمة، لكنه يدير مسار كامل من البيانات الخام إلى نموذج منشور:</p>
+      </section>
+
+      <figure class="card fig" data-reveal>
+        <p class="label">الشكل 1 · مسار التدريب</p>
+        <ol class="steps">
+          <li><b>جمع البيانات:</b> رسائل حقيقية من النوعين، وبعدد كافي، ومن مصادر مسموح باستخدامها.</li>
+          <li><b>التسمية:</b> تحديد كل رسالة كسبام أو ليست سبام. دي أهم خطوة، لأنها هي «القاعدة» اللي النموذج هيتعلمها.</li>
+          <li><b>التنظيف والتجهيز:</b> تحويل النص لأرقام أو خصائص يقدر النموذج يشتغل عليها، وحذف التكرار.</li>
+          <li><b>التقسيم:</b> جزء للتدريب وجزء للاختبار، والاختبار ما يتدربش عليه أبدًا.</li>
+          <li class="is-model"><b>التدريب:</b> تشغيل خوارزمية التعلم على بيانات التدريب، وهي التي تعدّل النموذج، مش المبرمج.</li>
+          <li><b>الاختبار والقياس:</b> قياس الدقة على بيانات الاختبار، وفصل الحجب الخطأ (رسالة مهمة اتحجبت) عن السبام الذي عدّى.</li>
+          <li><b>النشر والمتابعة:</b> تشغيل النموذج على البريد الحقيقي، وإعادة التدريب لما تظهر أخطاء أو يتغير أسلوب الرسائل.</li>
+        </ol>
+        <p class="fig-note">كل خطوة من جمع البيانات للتقييم هي شغل المبرمج. الخطوة الخامسة وحدها هي التي يقوم بها النموذج: هو الذي يعدّل أوزانه أثناء التدريب.</p>
+      </figure>
+
+      <section class="card prose" data-reveal>
+        <h2>جودة البيانات المسمّاة وأثرها على الدقة</h2>
+        <p>التسمية هي مصدر المعرفة في هذا النهج. لو التسميات غلط، النموذج بيتعلم الغلط بثقة، وممكن يبان شغال على بيانات التدريب ويفشل على رسائل جديدة. وثلاث مشاكل بتتكرر:</p>
+        <ul>
+          <li><strong>تسمية غلط:</strong> رسالة مهمة متسمّاة سبام، أو سبام واضح متسمّى عادي. النموذج بياخد الخطأ كأنه حقيقة.</li>
+          <li><strong>عينات مش ممثلة:</strong> لو كل الأمثلة من نوع واحد من الرسائل، النموذج بيتعلم نمط ضيق ويفشل مع بقية الأنواع. ده استنتاج من منطق التدريب على الأمثلة، مش رقم من مصدر.</li>
+          <li><strong>البيانات القديمة:</strong> أسلوب الرسائل المزعجة بيتغير، فالنموذج المدرّب على بيانات قديمة بيقل أداؤه مع الوقت.</li>
+        </ul>
+        <p>ولهذا السبب الأنظمة الحقيقية بتعتبر البيانات نفسها مصدر خطر: ورقة Sculley وزملائه عن «الدين التقني المخفي» في أنظمة التعلم الآلي بتعدّد «الاعتماد على البيانات» كخطر خاص بأنظمة التعلم الآلي، لأن جودة المدخلات بتحدد جودة المخرجات، والتغير في العالم الخارجي بيأثر على النموذج بعد النشر.</p>
+      </section>
+
+      <section class="tie" data-reveal>
+        <p class="label">الربط بالسؤال الرئيس</p>
+        <p>دور المبرمج هنا اتغيّر من كاتب قواعد إلى مسؤول عن البيانات والتقييم: هو ما بيكتبش شرط لكل كلمة، لكنه يقرر الأمثلة والتسميات والمقاييس، والنموذج هو الذي يستخرج القاعدة من الأمثلة. عشان كده الغلط بقى في التسميات والبيانات أكتر من الكود.</p>
+      </section>
+
+      <section class="card" data-reveal>
+        <p class="label">المصادر</p>
+        <ol class="sources">
+          <li>
+            <a href="https://scikit-learn.org/stable/getting_started.html" target="_blank" rel="noopener">scikit-learn: Getting Started</a>
+            <span class="src-note">توثيق المكتبة: التعلم بإشراف يحتاج تحديد المتغير الهدف y لكل عينة، والتعلم بدون إشراف لا يحتاجه، ويعرض خطوات تجهيز البيانات والتدريب والتقييم.</span>
+            <span class="src-url">https://scikit-learn.org/stable/getting_started.html</span>
+          </li>
+          <li>
+            <a href="https://proceedings.neurips.cc/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html" target="_blank" rel="noopener">Sculley et al., Hidden Technical Debt in Machine Learning Systems (NeurIPS 2015)</a>
+            <span class="src-note">بحث محكّم: يعدّد «الاعتماد على البيانات» والتغير في العالم الخارجي كأخطار خاصة بأنظمة التعلم الآلي، ويشرح أن النجاح السريع في هذه الأنظمة بيجيب تكاليف صيانة مستمرة.</span>
+            <span class="src-url">https://proceedings.neurips.cc/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html</span>
+          </li>
+        </ol>
+      </section>
     </div>
 
-    <h2>الفرق بين التعلم بإشراف وبدون إشراف</h2>
-    <p>في التعلم بإشراف النموذج بيتعلم من أمثلة معاها الإجابة الصحيحة: كل رسالة معاها تسمية «سبام» أو «ليس سبام». في التعلم بدون إشراف مفيش إجابات صحيحة، والنموذج بيحاول يلاقي مجموعات متشابهة في البيانات بنفسه.</p>
-    <p>في مكتبة scikit-learn، الفرق ظاهر في شكل البيانات نفسها: في التعلم بإشراف بتحدد المتغير الهدف y لكل عينة، وفي التعلم بدون إشراف y مش مطلوب. تصنيف البريد المزعج مشكلة تعلم بإشراف، لأن عندنا تسميات، وعايزين النموذج يتنبأ بتسمية رسالة جديدة.</p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th scope="col">الوجه</th><th scope="col">تعلم بإشراف</th><th scope="col">تعلم بدون إشراف</th></tr></thead>
-        <tbody>
-          <tr><td>البيانات</td><td>أمثلة + الإجابة الصحيحة (تسمية)</td><td>أمثلة بدون تسمية</td></tr>
-          <tr><td>الهدف</td><td>التنبؤ بتسمية أو قيمة</td><td>اكتشاف مجموعات أو أنماط</td></tr>
-          <tr><td>مثال على البريد</td><td>تصنيف الرسالة سبام أو ليست سبام</td><td>تجميع الرسائل المتشابهة بدون أسماء</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h2>دور المبرمج: من البيانات للنموذج</h2>
-    <ol>
-      <li><strong>جمع البيانات:</strong> رسائل حقيقية من النوعين، وبعدد كافي، ومن مصادر مسموح باستخدامها.</li>
-      <li><strong>التسمية:</strong> تحديد كل رسالة كسبام أو ليست سبام. دي أهم خطوة، لأنها هي «القاعدة» اللي النموذج هيتعلمها.</li>
-      <li><strong>التنظيف والتجهيز:</strong> تحويل النص لأرقام أو خصائص يقدر النموذج يشتغل عليها، وحذف التكرار.</li>
-      <li><strong>التقسيم:</strong> جزء للتدريب وجزء للاختبار، والاختبار ما يتدربش عليه أبدًا.</li>
-      <li><strong>التدريب:</strong> تشغيل خوارزمية التعلم على بيانات التدريب، وهي التي تعدّل النموذج، مش المبرمج.</li>
-      <li><strong>الاختبار والقياس:</strong> قياس الدقة على بيانات الاختبار، وفصل الحجب الخطأ (رسالة مهمة اتحجبت) عن السبام الذي عدّى.</li>
-      <li><strong>النشر والمتابعة:</strong> تشغيل النموذج على البريد الحقيقي، وإعادة التدريب لما تظهر أخطاء أو يتغير أسلوب الرسائل.</li>
-    </ol>
-
-    <h2>الشكل: مسار التدريب</h2>
-    <figure>
-      <svg viewBox="0 0 720 600" role="img" aria-label="مخطط: رسائل خام، ثم تسمية يدوية، ثم تقسيم لتدريب واختبار، ثم تدريب النموذج، ثم تقييم، ثم نشر، مع سهم رجوع لإعادة التدريب عند الأخطاء">
-        <defs>
-          <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" fill="#5a6a7a"></path>
-          </marker>
-        </defs>
-        <rect x="240" y="10" width="240" height="50" rx="10" fill="#e8f1f7" stroke="#1f5f8b"></rect>
-        <text x="360" y="41" text-anchor="middle" font-size="16" fill="#15202b">رسائل بريد خام</text>
-        <line x1="360" y1="60" x2="360" y2="86" stroke="#5a6a7a" stroke-width="2" marker-end="url(#a2)"></line>
-
-        <rect x="180" y="86" width="360" height="54" rx="10" fill="#ffffff" stroke="#1f5f8b"></rect>
-        <text x="360" y="119" text-anchor="middle" font-size="16" fill="#15202b">تسمية يدوية: سبام / ليست سبام</text>
-        <line x1="360" y1="140" x2="360" y2="166" stroke="#5a6a7a" stroke-width="2" marker-end="url(#a2)"></line>
-
-        <rect x="180" y="166" width="360" height="54" rx="10" fill="#ffffff" stroke="#1f5f8b"></rect>
-        <text x="360" y="199" text-anchor="middle" font-size="16" fill="#15202b">تقسيم: بيانات تدريب وبيانات اختبار</text>
-        <line x1="360" y1="220" x2="360" y2="246" stroke="#5a6a7a" stroke-width="2" marker-end="url(#a2)"></line>
-
-        <rect x="200" y="246" width="320" height="54" rx="10" fill="#f1ecfa" stroke="#4a3b7a"></rect>
-        <text x="360" y="279" text-anchor="middle" font-size="16" fill="#15202b">تدريب النموذج على الأمثلة</text>
-        <line x1="360" y1="300" x2="360" y2="326" stroke="#5a6a7a" stroke-width="2" marker-end="url(#a2)"></line>
-
-        <rect x="180" y="326" width="360" height="54" rx="10" fill="#fdf3e3" stroke="#8a5a12"></rect>
-        <text x="360" y="359" text-anchor="middle" font-size="16" fill="#15202b">اختبار على بيانات ما شافهاش</text>
-        <line x1="360" y1="380" x2="360" y2="406" stroke="#5a6a7a" stroke-width="2" marker-end="url(#a2)"></line>
-
-        <rect x="220" y="406" width="280" height="54" rx="10" fill="#eef7f2" stroke="#2f7d5a"></rect>
-        <text x="360" y="439" text-anchor="middle" font-size="16" fill="#15202b">نشر النموذج على البريد</text>
-
-        <path d="M500 433 L560 433 L560 60 L480 60" fill="none" stroke="#8a5a12" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a2)"></path>
-        <text x="578" y="250" font-size="14" fill="#8a5a12" transform="rotate(90 578 250)" text-anchor="middle">أخطاء جديدة؟ بيانات وتسمية وإعادة تدريب</text>
-
-        <text x="360" y="500" text-anchor="middle" font-size="15" fill="#5a6a7a">كل خطوة من جمع البيانات للتقييم هي شغل المبرمج</text>
-        <text x="360" y="526" text-anchor="middle" font-size="15" fill="#5a6a7a">النموذج نفسه هو الذي يعدّل أوزانه أثناء التدريب</text>
-      </svg>
-      <figcaption>مسار التدريب: المبرمج يجهّز الأمثلة والتسميات ويقيس النتائج، والخوارزمية هي التي تبني النموذج من الأمثلة.</figcaption>
-    </figure>
-
-    <h2>جودة البيانات المسمّاة وأثرها على الدقة</h2>
-    <p>التسمية هي مصدر المعرفة في هذا النهج. لو التسميات غلط، النموذج بيتعلم الغلط بثقة، وممكن يبان شغال على بيانات التدريب ويفشل على رسائل جديدة. وثلاث مشاكل بتتكرر:</p>
-    <ul>
-      <li><strong>تسمية غلط:</strong> رسالة مهمة متسمّاة سبام، أو سبام واضح متسمّى عادي. النموذج بياخد الخطأ كأنه حقيقة.</li>
-      <li><strong>عينات مش ممثلة:</strong> لو كل الأمثلة من نوع واحد من الرسائل، النموذج بيتعلم نمط ضيق ويفشل مع بقية الأنواع. ده استنتاج من منطق التدريب على الأمثلة، مش رقم من مصدر.</li>
-      <li><strong>البيانات القديمة:</strong> أسلوب الرسائل المزعجة بيتغير، فالنموذج المدرّب على بيانات قديمة بيقل أداؤه مع الوقت.</li>
-    </ul>
-    <p>ولهذا السبب الأنظمة الحقيقية بتعتبر البيانات نفسها مصدر خطر: ورقة Sculley وزملائه عن «الدين التقني المخفي» في أنظمة التعلم الآلي بتعدّد «الاعتماد على البيانات» كخطر خاص بأنظمة التعلم الآلي، لأن جودة المدخلات بتحدد جودة المخرجات، والتغير في العالم الخارجي بيأثر على النموذج بعد النشر.</p>
-
-    <div class="card link-main">
-      <h3>الربط بالسؤال الرئيس</h3>
-      <p>دور المبرمج هنا اتغيّر من كاتب قواعد إلى مسؤول عن البيانات والتقييم: هو ما بيكتبش شرط لكل كلمة، لكنه يقرر الأمثلة والتسميات والمقاييس، والنموذج هو الذي يستخرج القاعدة من الأمثلة. عشان كده الغلط بقى في التسميات والبيانات أكتر من الكود.</p>
-    </div>
-
-    <div class="sources">
-      <h2>المصادر</h2>
-      <ol>
-        <li><a href="https://scikit-learn.org/stable/getting_started.html">scikit-learn: Getting Started</a><span class="why">توثيق المكتبة: التعلم بإشراف يحتاج تحديد المتغير الهدف y لكل عينة، والتعلم بدون إشراف لا يحتاجه، ويعرض خطوات تجهيز البيانات والتدريب والتقييم.</span></li>
-        <li><a href="https://proceedings.neurips.cc/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html">Sculley et al., Hidden Technical Debt in Machine Learning Systems (NeurIPS 2015)</a><span class="why">بحث محكّم: يعدّد «الاعتماد على البيانات» والتغير في العالم الخارجي كأخطار خاصة بأنظمة التعلم الآلي، ويشرح أن النجاح السريع في هذه الأنظمة بيجيب تكاليف صيانة مستمرة.</span></li>
-      </ol>
-    </div>
-
-    <div class="pager">
-      <a href="student-1.html"><small>السابق</small>1. القواعد الصريحة</a>
-      <a class="next" href="student-3.html"><small>التالي</small>3. الشبكات العصبية</a>
-    </div>
+    <nav class="pager" aria-label="التنقل بين الصفحات">
+      <a href="student-1.html"><small>السابق</small><b>1. القواعد الصريحة</b></a>
+      <a href="student-3.html" class="is-next"><small>التالي</small><b>3. الشبكات العصبية</b></a>
+    </nav>
   </div>
 </main>
 
-<footer class="site">
-  <div class="wrap">مشروع بحث مادة البرمجة والذكاء الاصطناعي · الصف الثاني بكالوريا · 2026/2027.</div>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span><b>التسلسل الهيكلي لتقنيات الذكاء الاصطناعي</b> · مشروع بحث مادة البرمجة والذكاء الاصطناعي · 2026/2027</span>
+    <span class="foot-links"><a href="index.html">الرئيسية</a><a href="student-1.html">القواعد الصريحة</a><a href="student-5.html">الخلاصة</a></span>
+  </div>
 </footer>
-<script src="group.js"></script>
+
+<script src="group.js" defer></script>
+<script src="app.js" defer></script>
 </body>
 </html>
