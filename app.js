@@ -219,3 +219,120 @@
     }
   }
 })();
+
+/* ================= v4: premium motion layer ================= */
+(function () {
+  "use strict";
+  var html = document.documentElement;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* cursor glow (desktop only, decorative) */
+  if (!reduce && window.matchMedia("(hover:hover) and (min-width:901px)").matches) {
+    var glow = document.createElement("div");
+    glow.className = "cursor-glow";
+    glow.setAttribute("aria-hidden", "true");
+    document.body.appendChild(glow);
+    document.addEventListener("pointermove", function (e) {
+      html.style.setProperty("--mx", e.clientX + "px");
+      html.style.setProperty("--my", e.clientY + "px");
+    }, { passive: true });
+  }
+
+  if (reduce) return;
+
+  /* type-on for the hero kicker (visual only, text stays in the DOM) */
+  var kicker = document.querySelector(".hero .eyebrow");
+  if (kicker) kicker.classList.add("typing");
+
+  /* scroll direction + per-section progress */
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var last = window.scrollY, ticking = false;
+  function onFrame() {
+    var vh = window.innerHeight;
+    slides.forEach(function (s) {
+      var r = s.getBoundingClientRect();
+      if (r.bottom < -240 || r.top > vh + 240) return;
+      var p = (vh - r.top) / (vh + r.height);
+      s.style.setProperty("--p", Math.max(0, Math.min(1, p)).toFixed(3));
+    });
+    ticking = false;
+  }
+  window.addEventListener("scroll", function () {
+    var y = window.scrollY;
+    if (Math.abs(y - last) > 6) {
+      html.classList.toggle("dir-up", y < last);
+      html.classList.toggle("dir-down", y > last);
+      last = y;
+    }
+    if (!ticking) { ticking = true; requestAnimationFrame(onFrame); }
+  }, { passive: true });
+  onFrame();
+
+  /* team cards: tap to open on touch, swipe feedback in both directions */
+  document.querySelectorAll(".team-row").forEach(function (row) {
+    var cards = Array.prototype.slice.call(row.querySelectorAll(".tcard"));
+    var touch = window.matchMedia("(hover:none)").matches;
+    cards.forEach(function (c) {
+      c.addEventListener("click", function (e) {
+        if (touch && !c.classList.contains("is-open")) {
+          e.preventDefault();
+          cards.forEach(function (o) { o.classList.remove("is-open"); });
+          c.classList.add("is-open");
+          c.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        }
+      });
+    });
+    var sx = null, sy = null;
+    row.addEventListener("touchstart", function (e) {
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    }, { passive: true });
+    row.addEventListener("touchmove", function (e) {
+      if (sx === null) return;
+      var dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
+      if (Math.abs(dx) < Math.abs(dy)) return;
+      row.classList.toggle("swipe-r", dx > 10);
+      row.classList.toggle("swipe-l", dx < -10);
+    }, { passive: true });
+    row.addEventListener("touchend", function () {
+      row.classList.remove("swipe-r", "swipe-l"); sx = null; sy = null;
+    });
+  });
+})();
+
+/* ================= v4: opening screen ================= */
+(function () {
+  "use strict";
+  var el = document.getElementById("intro");
+  if (!el) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var title = document.getElementById("introTitle");
+  var txt = title ? title.getAttribute("data-text") || "" : "";
+  function close() {
+    el.classList.add("is-out");
+    document.body.classList.remove("intro-open");
+    try { sessionStorage.setItem("pbl-intro", "1"); } catch (e) {}
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 620);
+  }
+  if (document.documentElement.classList.contains("no-intro")) { el.remove(); return; }
+  document.body.classList.add("intro-open");
+  if (title) {
+    if (reduce) { title.textContent = txt; }
+    else {
+      var i = 0;
+      (function tick() {
+        title.textContent = txt.slice(0, i);
+        if (i < txt.length) { i++; setTimeout(tick, 38); }
+        else { var c = document.createElement("span"); c.className = "caret"; title.appendChild(c); }
+      })();
+    }
+  }
+  var start = document.getElementById("introStart");
+  var skip = document.getElementById("introSkip");
+  if (start) start.addEventListener("click", close);
+  if (skip) skip.addEventListener("click", close);
+  el.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  setTimeout(function () { if (!reduce && title) title.textContent = txt; }, 4000);
+})();
+
+/* test/print helper: ?nointro=1 skips the opening screen */
+try{if(/[?&]nointro/.test(location.search)){var _i=document.querySelector('.intro');if(_i)_i.remove();document.body.classList.remove('intro-open');}}catch(e){}
