@@ -9,12 +9,50 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=17">
 <script>(function(){try{var t=localStorage.getItem('pbl-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 </head>
+<script>try{if(sessionStorage.getItem("pbl-intro"))document.documentElement.classList.add("no-intro")}catch(e){}</script>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <div class="progress"><span id="progressBar"></span></div>
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="شاشة البداية">
+  <div class="intro-stage">
+    <svg class="intro-net" viewBox="0 0 320 320" aria-hidden="true">
+      <circle class="n" cx="160" cy="160" r="26"/>
+      <circle class="n ml" cx="160" cy="66" r="13"/>
+      <circle class="n dl" cx="248" cy="196" r="13"/>
+      <circle class="n gen" cx="72" cy="212" r="13"/>
+      <circle class="n" cx="88" cy="96" r="7"/>
+      <circle class="n ml" cx="238" cy="104" r="7"/>
+      <circle class="n dl" cx="252" cy="262" r="6"/>
+      <circle class="n gen" cx="66" cy="286" r="6"/>
+      <circle class="n" cx="160" cy="252" r="6"/>
+      <g class="e">
+        <line x1="160" y1="160" x2="160" y2="66"/><line x1="160" y1="160" x2="248" y2="196"/>
+        <line x1="160" y1="160" x2="72" y2="212"/><line x1="160" y1="160" x2="88" y2="96"/>
+        <line x1="160" y1="160" x2="238" y2="104"/><line x1="160" y1="160" x2="160" y2="252"/>
+        <line x1="160" y1="66" x2="238" y2="104"/><line x1="248" y1="196" x2="252" y2="262"/>
+        <line x1="72" y1="212" x2="66" y2="286"/><line x1="88" y1="96" x2="238" y2="104"/>
+        <line x1="160" y1="252" x2="72" y2="212"/>
+      </g>
+      <circle class="p" r="2.6"><animateMotion dur="3.4s" repeatCount="indefinite" path="M160 160 L160 66"/></circle>
+      <circle class="p" r="2.2"><animateMotion dur="4.1s" repeatCount="indefinite" path="M160 160 L248 196"/></circle>
+      <circle class="p" r="2"><animateMotion dur="3.8s" repeatCount="indefinite" path="M160 160 L72 212"/></circle>
+      <circle class="p" r="2.4"><animateMotion dur="4.6s" repeatCount="indefinite" path="M88 96 L238 104"/></circle>
+      <circle class="p" r="2"><animateMotion dur="3.1s" repeatCount="indefinite" path="M160 252 L72 212"/></circle>
+    </svg>
+    <div class="intro-copy">
+      <p class="intro-kicker">مشروع بحث مدرسي · الصف الثاني بكالوريا</p>
+      <h1 class="intro-title" id="introTitle" data-text="التسلسل الهيكلي لتقنيات الذكاء الاصطناعي"></h1>
+      <p class="intro-sub">مدرسة دندرة الثانوية · مجموعة من خمسة طلاب</p>
+    </div>
+  </div>
+  <div class="intro-actions">
+    <button class="intro-start" type="button" id="introStart">ابدأ</button>
+    <button class="intro-skip" type="button" id="introSkip">تخطي المقدمة</button>
+  </div>
+</div>
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="index.html" aria-label="الصفحة الرئيسية">
@@ -48,7 +86,8 @@
 <main id="main">
 <section class="slide hero" id="hero" data-pp="page" data-pfill="center">
   <div class="wrap">
-  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">01 / 08</span></div><div class="hero-grid">
+  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">01 / 09</span></div><div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="hero-grid">
   <div>
     <p class="eyebrow reveal"><span class="dot"></span>مشروع بحث مدرسي · مادة البرمجة والذكاء الاصطناعي</p>
     <h1 class="reveal" data-d="60">التسلسل الهيكلي لتقنيات<span class="tint">الذكاء الاصطناعي</span></h1>
@@ -129,9 +168,55 @@
 </div>
   </div>
 </section>
+<section class="slide alt" id="team" data-pp="cont">
+  <div class="wrap">
+  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">02 / 09</span></div><div class="sec-head reveal">
+  <p class="kicker">الفريق</p>
+  <h2>خمسة طلاب، خمسة أسئلة</h2>
+  <p>كل بطاقة لطالب واحد: اسمه وسؤاله الفرعي، واضغط عليها لتفتح صفحته.</p>
+</div>
+<div class="team-row">
+  <a class="tcard reveal" data-i="1" href="student-1.html" data-d="45">
+    <svg class="tico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="12" r="2.2"/></svg>
+    <span class="tn">الطالب 1 · البرمجة التقليدية</span>
+    <span class="tname" data-name-slot="1">اسم الطالب 1</span>
+    <span class="tq">كيف نكتب قواعد تصنيف البريد؟</span>
+    <span class="tgo">صفحة الطالب 1 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:13px;height:13px"><path d="M15 6l-6 6 6 6"/></svg></span>
+  </a>
+  <a class="tcard reveal" data-i="2" href="student-2.html" data-d="90">
+    <svg class="tico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 19V5m0 14h16"/><path d="M8 15l3-4 3 2 4-6"/></svg>
+    <span class="tn">الطالب 2 · التعلم الآلي بإشراف</span>
+    <span class="tname" data-name-slot="2">اسم الطالب 2</span>
+    <span class="tq">كيف نجمع البيانات ونسّمّيها وندرّب ونختبر؟</span>
+    <span class="tgo">صفحة الطالب 2 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:13px;height:13px"><path d="M15 6l-6 6 6 6"/></svg></span>
+  </a>
+  <a class="tcard reveal" data-i="3" href="student-3.html" data-d="135">
+    <svg class="tico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="6" cy="7" r="1.8"/><circle cx="6" cy="17" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18" cy="8" r="1.8"/><path d="M7.5 7.8l3 3M7.5 16.2l3-3M13.7 11.2l2.8-2"/></svg>
+    <span class="tn">الطالب 3 · التعلم العميق</span>
+    <span class="tname" data-name-slot="3">اسم الطالب 3</span>
+    <span class="tq">كيف تعمل الشبكات العصبية؟ وهل تشبه الدماغ؟</span>
+    <span class="tgo">صفحة الطالب 3 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:13px;height:13px"><path d="M15 6l-6 6 6 6"/></svg></span>
+  </a>
+  <a class="tcard reveal" data-i="4" href="student-4.html" data-d="180">
+    <svg class="tico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="4" width="7" height="16" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+    <span class="tn">الطالب 4 · المقارنة</span>
+    <span class="tname" data-name-slot="4">اسم الطالب 4</span>
+    <span class="tq">ما الفروق في الجهد والبيانات والدقة والتفسير؟</span>
+    <span class="tgo">صفحة الطالب 4 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:13px;height:13px"><path d="M15 6l-6 6 6 6"/></svg></span>
+  </a>
+  <a class="tcard reveal" data-i="5" href="student-5.html" data-d="225">
+    <svg class="tico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18 16l.9 2.1L21 19l-2.1.9L18 22l-.9-2.1L15 19l2.1-.9z"/></svg>
+    <span class="tn">الطالب 5 · الذكاء التوليدي</span>
+    <span class="tname" data-name-slot="5">اسم الطالب 5</span>
+    <span class="tq">كيف نتحقق من المخرجات ونواجه الهلوسة؟</span>
+    <span class="tgo">صفحة الطالب 5 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:13px;height:13px"><path d="M15 6l-6 6 6 6"/></svg></span>
+  </a>
+</div>
+  </div>
+</section>
 <section class="slide alt" id="map" data-pp="page">
   <div class="wrap">
-  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">02 / 08</span></div><div class="sec-head reveal">
+  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">03 / 09</span></div><div class="sec-head reveal">
   <p class="kicker">خريطة المفاهيم</p>
   <h2>كيف ترتبط التقنيات؟</h2>
   <p>ليست أربعة أشياء منفصلة؛ بعضها أوسع من بعض، والتوليدي يصف نوعًا من المخرجات.</p>
@@ -162,7 +247,7 @@
 </section>
 <section class="slide " id="main-q" data-pp="page">
   <div class="wrap">
-  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">03 / 08</span></div><div class="sec-head reveal">
+  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">04 / 09</span></div><div class="sec-head reveal">
   <p class="kicker">السؤال الرئيس</p>
   <h2>المثال التطبيقي طول العرض: رسالة بريد إلكتروني تصل إلى صندوق الوارد</h2>
 </div>
@@ -195,7 +280,7 @@
 </section>
 <section class="slide alt" id="questions" data-pp="page">
   <div class="wrap">
-  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">04 / 08</span></div><div class="sec-head reveal">
+  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">05 / 09</span></div><div class="sec-head reveal">
   <p class="kicker">توزيع الأدوار</p>
   <h2>الأسئلة الفرعية الخمسة</h2>
   <p>كل سؤال فرعي له صفحة كاملة يجيب عنها طالب واحد في المجموعة، وفيها شكل أو جدول ومصادر موثقة.</p>
@@ -236,7 +321,7 @@
 </section>
 <section class="slide " id="roles" data-pp="page">
   <div class="wrap">
-  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">05 / 08</span></div><div class="sec-head reveal">
+  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">06 / 09</span></div><div class="sec-head reveal">
   <p class="kicker">الأدوار الرسمية</p>
   <h2>المنتج المطلوب من كل طالب</h2>
   <p>الأدوار كما وردت في إطار المشروع، وكل دور له صفحة تنفّذه.</p>
@@ -277,7 +362,7 @@
 </section>
 <section class="slide alt" id="read" data-pp="page">
   <div class="wrap">
-  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">06 / 08</span></div><div class="sec-head reveal">
+  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">07 / 09</span></div><div class="sec-head reveal">
   <p class="kicker">كيف نقرأ الموقع</p>
   <h2>أربع قواعد ثابتة في كل صفحة</h2>
 </div>
@@ -298,7 +383,7 @@
 </section>
 <section class="slide " id="sources" data-pp="page">
   <div class="wrap">
-  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">07 / 08</span></div><div class="sec-head reveal">
+  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">08 / 09</span></div><div class="sec-head reveal">
   <p class="kicker">المصادر · 1</p>
   <h2>مصادر رسمية أو أكاديمية يمكن مراجعتها</h2>
   <p>كل ادعاء في الموقع مسنود إلى واحدة من هذه المصادر، وكل صفحة تعرض مصادرها في آخرها. تاريخ الاطلاع: 8 ديسمبر 2026.</p>
@@ -339,7 +424,7 @@
 </section>
 <section class="slide alt" id="sources-2" data-pp="page">
   <div class="wrap">
-  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">08 / 08</span></div><div class="sec-head reveal">
+  <div class="s-head"><span class="s-tag">البرمجة والذكاء الاصطناعي</span><span class="s-num">09 / 09</span></div><div class="sec-head reveal">
   <p class="kicker">المصادر · 2</p>
   <h2>بقية المصادر</h2>
 </div>
@@ -383,7 +468,7 @@
     </span>
   </div>
 </footer>
-<script src="group.js?v=12"></script>
-<script src="app.js?v=12"></script>
+<script src="group.js?v=17"></script>
+<script src="app.js?v=17"></script>
 </body>
 </html>
